@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import FloatingContact from '../components/FloatingContact';
 
 export default function MainLayout() {
   return (
@@ -26,6 +27,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <FloatingContact />
     </div>
   );
 }
