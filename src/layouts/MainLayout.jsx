@@ -1,32 +1,50 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FloatingContact from '../components/FloatingContact';
+import FloatingActions from '../components/FloatingActions';
 
 export default function MainLayout() {
+  const { pathname, hash } = useLocation();
+
+  // Permite navegar a una sección de Inicio también desde las demás rutas.
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach((element) => {
+      element.classList.add('reveal-ready');
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     <div className="relative flex min-h-screen flex-col">
-      {/* Ambient mesh-gradient background: both position AND size in percentages, so blobs overlap continuously no matter how tall the page grows (fixed rem sizes left gaps on long pages) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          backgroundImage: [
-            'radial-gradient(70% 32% at 0% 0%, rgba(47,111,235,0.55), transparent 70%)',
-            'radial-gradient(75% 34% at 100% 18%, rgba(20,184,166,0.5), transparent 70%)',
-            'radial-gradient(70% 32% at 10% 38%, rgba(232,121,249,0.4), transparent 70%)',
-            'radial-gradient(75% 34% at 95% 58%, rgba(16,22,58,0.35), transparent 70%)',
-            'radial-gradient(70% 32% at 5% 80%, rgba(47,111,235,0.45), transparent 70%)',
-            'radial-gradient(75% 34% at 100% 100%, rgba(20,184,166,0.45), transparent 70%)',
-          ].join(', '),
-          backgroundRepeat: 'no-repeat',
-        }}
-      />
       <Navbar />
       <main className="flex-1">
         <Outlet />
       </main>
       <Footer />
+      <FloatingActions />
       <FloatingContact />
     </div>
   );

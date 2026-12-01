@@ -5,7 +5,10 @@
 ✅ **Repositorio Local:** `C:\Users\mao\Downloads\EDUTECN\EDUTECN`
 ✅ **Rama Activa:** `diseno-johan`
 ✅ **Remote:** `https://github.com/Sebastian1499/EDUTECN.git`
-✅ **Usuario Git:** Johan Rodriguez (jrodriguezp202@gmail.com)
+ℹ️ **Usuario Git:** se configura localmente con los datos confirmados por el autor.
+
+⚠️ `diseno-johan` no comparte historial con `main`. Antes de abrir un Pull Request,
+hay que preparar una rama basada en `main` sin reescribir la rama existente.
 
 ---
 
@@ -16,7 +19,7 @@
 ✅ **ES7+ React Snippets** (dsznajder.es7-react-js-snippets) - Autocompletado para React
 ✅ **Code Spell Checker** (streetsidesoftware.code-spell-checker) - Verificación de ortografía
 ✅ **Code Spell Checker - Spanish** (streetsidesoftware.code-spell-checker-spanish) - Diccionario español
-✅ **Live Server** (ritwickdey.liveserver) - Servidor local con hot reload
+✅ **Live Server** (ritwickdey.liveserver) - Extensión disponible; este proyecto usa Vite (`npm run dev`)
 ✅ **Prettier** (esbenp.prettier-vscode) - Formateador de código
 
 ---
@@ -71,9 +74,11 @@ git push
 
 ### 5️⃣ Crear Pull Request (en GitHub)
 
+Antes de crear el PR, prepara una rama basada en `main` con los cambios revisados.
+
 1. Ve a: https://github.com/Sebastian1499/EDUTECN
 2. Click en "Pull requests" → "New pull request"
-3. Compara: `main` ← `diseno-johan`
+3. Compara: `main` ← la nueva rama basada en `main`
 4. Agrega descripción de cambios
 5. Click en "Create pull request"
 

@@ -7,8 +7,8 @@
 ✅ Nombre: diseno-johan
 ✅ Estado: Activa y publicada en GitHub
 ✅ Ubicación: https://github.com/Sebastian1499/EDUTECN/tree/diseno-johan
-✅ Commits: 2 (commit inicial + documentación)
-✅ Sincronización: ✓ Push completado
+ℹ️ Consulta `git status` para comprobar los commits pendientes.
+⚠️ Esta rama no comparte historial con `main`; para un PR se necesita una rama basada en `main`.
 ```
 
 ### Commits en la rama
@@ -43,8 +43,7 @@ d9e4061 - docs: agregar documentación de flujo de trabajo
    → Detecta errores en español
 
 ✅ Live Server (ritwickdey.liveserver)
-   → Servidor local con hot reload
-   → Visualiza cambios en tiempo real
+   → Extensión instalada; para este proyecto React con Vite usar npm run dev
 
 ✅ Prettier (esbenp.prettier-vscode)
    → Formateador automático de código
@@ -69,8 +68,7 @@ d9e4061 - docs: agregar documentación de flujo de trabajo
 ```
 📁 Ruta: C:\Users\mao\Downloads\EDUTECN\EDUTECN
 🔗 Remote: https://github.com/Sebastian1499/EDUTECN.git
-👤 Usuario: Johan Rodriguez
-📧 Email: jrodriguezp202@gmail.com
+👤 Usuario y correo Git: configurados localmente por el autor
 🌳 Rama Actual: diseno-johan
 ```
 
@@ -103,7 +101,7 @@ Ya puedes:
 
 3. **Revisaremos juntos**
    - Puedes ver los cambios en GitHub
-   - Crearemos Pull Request
+   - Prepararemos una rama basada en `main` antes de crear el Pull Request
    - Revisaremos y aprobaremos
    - Mergearemos a `main`
 

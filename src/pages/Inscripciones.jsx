@@ -26,7 +26,7 @@ export default function Inscripciones() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-16">
+      <section id="admisiones" className="mx-auto max-w-4xl px-6 py-16">
         <h2 className="text-center text-2xl font-bold text-secondary sm:text-3xl">
           Proceso de inscripción
         </h2>
