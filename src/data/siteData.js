@@ -7,6 +7,9 @@ export const site = {
   phone: '(601) 000 0000',
   email: 'contacto@edutecn.edu.co',
   address: 'Calle 00 # 00 - 00, Bogotá D.C., Colombia',
+  // Configurar los enlaces oficiales cuando estén disponibles.
+  whatsappUrl: '',
+  appointmentUrl: '',
 };
 
 export const navLinks = [
@@ -26,9 +29,9 @@ export const quickAccess = [
 
 export const stats = [
   { value: '+12', label: 'Programas técnicos laborales', icon: 'admisiones', color: 'bg-blue-100 text-blue-600' },
-  { value: '+80%', label: 'Formación práctica', icon: 'biblioteca', color: 'bg-teal-100 text-teal-600' },
-  { value: '100%', label: 'Acompañamiento estudiantil', icon: 'contacto', color: 'bg-purple-100 text-purple-600' },
-  { value: 'Global', label: 'Formación orientada al mundo laboral', icon: 'globe', color: 'bg-cyan-100 text-cyan-600' },
+  { value: '+80%', label: 'Formación práctica', icon: 'biblioteca', color: 'bg-blue-100 text-blue-600' },
+  { value: '100%', label: 'Acompañamiento estudiantil', icon: 'contacto', color: 'bg-blue-100 text-blue-600' },
+  { value: 'Global', label: 'Formación orientada al mundo laboral', icon: 'globe', color: 'bg-blue-100 text-blue-600' },
 ];
 
 export const features = [
@@ -44,28 +47,28 @@ export const features = [
     description: 'Conéctate con nuestra plataforma de inscripciones.',
     to: '/inscripciones',
     icon: 'calendario',
-    color: 'bg-purple-100 text-purple-600',
+    color: 'bg-blue-100 text-blue-600',
   },
   {
     title: 'Calendario académico',
     description: 'Conoce las fechas y horarios de nuestro calendario.',
     to: '/institucion',
     icon: 'calendario',
-    color: 'bg-green-100 text-green-600',
+    color: 'bg-blue-100 text-blue-600',
   },
   {
     title: 'Pagos',
     description: 'Conoce nuestras formas de pago disponibles.',
     href: '#',
     icon: 'pagos',
-    color: 'bg-amber-100 text-amber-600',
+    color: 'bg-blue-100 text-blue-600',
   },
   {
     title: 'Atención al estudiante',
     description: 'Estamos para ayudarte. ¡Contáctanos!',
     to: '/contacto',
     icon: 'contacto',
-    color: 'bg-rose-100 text-rose-600',
+    color: 'bg-red-100 text-red-600',
   },
   {
     title: 'Bienestar',
@@ -88,35 +91,35 @@ export const programs = [
     title: 'Técnico en Electricidad Industrial',
     description: 'Aprende, practica y desarrolla tu talento técnico.',
     icon: 'electricidad',
-    color: 'bg-amber-100 text-amber-600',
+    color: 'bg-blue-100 text-blue-600',
     image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop',
   },
   {
     title: 'Técnico en Sistemas',
     description: 'Conviértete en el profesional que el mundo digital necesita.',
     icon: 'sistemas',
-    color: 'bg-purple-100 text-purple-600',
+    color: 'bg-blue-100 text-blue-600',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80&auto=format&fit=crop',
   },
   {
     title: 'Técnico en Auxiliar Contable y Financiero',
     description: 'Domina las herramientas contables que exigen las empresas hoy.',
     icon: 'pagos',
-    color: 'bg-green-100 text-green-600',
+    color: 'bg-blue-100 text-blue-600',
     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&auto=format&fit=crop',
   },
   {
     title: 'Técnico en Auxiliar Administrativo',
     description: 'Fortalece tus habilidades de gestión y organización empresarial.',
     icon: 'practicas',
-    color: 'bg-rose-100 text-rose-600',
+    color: 'bg-red-100 text-red-600',
     image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&q=80&auto=format&fit=crop',
   },
   {
     title: 'Técnico en Talento Humano',
     description: 'Aprende a gestionar el activo más importante de toda organización.',
     icon: 'docentes',
-    color: 'bg-cyan-100 text-cyan-600',
+    color: 'bg-blue-100 text-blue-600',
     image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80&auto=format&fit=crop',
   },
 ];

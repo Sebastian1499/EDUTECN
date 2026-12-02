@@ -3,7 +3,7 @@ import Icon from './Icon';
 
 export default function BadgesBar() {
   return (
-    <section className="bg-gradient-to-r from-secondary via-primary to-teal py-10 text-white">
+    <section id="comunidad" className="reveal bg-gradient-to-r from-secondary via-primary to-teal py-10 text-white">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
           {badges.map((badge) => (
