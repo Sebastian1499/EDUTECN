@@ -30,6 +30,7 @@ export default function Inscripciones() {
         <h2 className="text-center text-2xl font-bold text-secondary sm:text-3xl">
           Proceso de inscripción
         </h2>
+        <p className="mt-4 text-center text-sm text-secondary/70">Proceso de ejemplo pendiente de confirmación institucional.</p>
         <ol className="mt-10 space-y-6">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4 rounded-2xl border border-gray-100 p-6 shadow-sm">

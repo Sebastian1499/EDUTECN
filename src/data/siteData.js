@@ -16,15 +16,17 @@ export const navLinks = [
   { label: 'Inicio', to: '/' },
   { label: 'Institución', to: '/institucion' },
   { label: 'Programas', to: '/programas' },
-  { label: 'Inscripciones', to: '/inscripciones' },
-  { label: 'Blog', to: '/blog' },
+  { label: 'Admisiones', to: '/admisiones' },
+  { label: 'Comunidad', to: '/comunidad' },
+  { label: 'Noticias y Eventos', to: '/noticias' },
+  { label: 'Contacto', to: '/contacto' },
 ];
 
 // Botones de acceso rápido a plataformas externas (solo redirigen, sin SSO).
 export const quickAccess = [
   { label: 'Microsoft Teams', href: 'https://teams.microsoft.com', icon: 'teams' },
   { label: 'Q10', href: 'https://q10.com', icon: 'q10' },
-  { label: 'Biblioteca Virtual', href: '#', icon: 'biblioteca' },
+  { label: 'Biblioteca Virtual', to: '/comunidad/biblioteca', icon: 'biblioteca' },
 ];
 
 export const stats = [
@@ -52,14 +54,14 @@ export const features = [
   {
     title: 'Calendario académico',
     description: 'Conoce las fechas y horarios de nuestro calendario.',
-    to: '/institucion',
+    to: '/admisiones/calendario-academico',
     icon: 'calendario',
     color: 'bg-blue-100 text-blue-600',
   },
   {
     title: 'Pagos',
     description: 'Conoce nuestras formas de pago disponibles.',
-    href: '#',
+    to: '/admisiones/costos-y-formas-de-pago',
     icon: 'pagos',
     color: 'bg-blue-100 text-blue-600',
   },
@@ -73,7 +75,7 @@ export const features = [
   {
     title: 'Bienestar',
     description: 'Tu bienestar también es parte de tu formación.',
-    href: '#',
+    to: '/comunidad/bienestar-institucional',
     icon: 'bienestar',
     color: 'bg-red-100 text-red-600',
   },
@@ -81,6 +83,7 @@ export const features = [
 
 export const programs = [
   {
+    slug: 'auxiliar-enfermeria',
     title: 'Técnico en Auxiliar de Enfermería',
     description: 'Cuida, acompaña y haz la diferencia en la vida de los demás.',
     icon: 'salud',
@@ -88,6 +91,7 @@ export const programs = [
     image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600&q=80&auto=format&fit=crop',
   },
   {
+    slug: 'electricidad-industrial',
     title: 'Técnico en Electricidad Industrial',
     description: 'Aprende, practica y desarrolla tu talento técnico.',
     icon: 'electricidad',
@@ -95,6 +99,7 @@ export const programs = [
     image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80&auto=format&fit=crop',
   },
   {
+    slug: 'sistemas',
     title: 'Técnico en Sistemas',
     description: 'Conviértete en el profesional que el mundo digital necesita.',
     icon: 'sistemas',
@@ -102,6 +107,7 @@ export const programs = [
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80&auto=format&fit=crop',
   },
   {
+    slug: 'auxiliar-contable-financiero',
     title: 'Técnico en Auxiliar Contable y Financiero',
     description: 'Domina las herramientas contables que exigen las empresas hoy.',
     icon: 'pagos',
@@ -109,6 +115,7 @@ export const programs = [
     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&auto=format&fit=crop',
   },
   {
+    slug: 'auxiliar-administrativo',
     title: 'Técnico en Auxiliar Administrativo',
     description: 'Fortalece tus habilidades de gestión y organización empresarial.',
     icon: 'practicas',
@@ -116,6 +123,7 @@ export const programs = [
     image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&q=80&auto=format&fit=crop',
   },
   {
+    slug: 'talento-humano',
     title: 'Técnico en Talento Humano',
     description: 'Aprende a gestionar el activo más importante de toda organización.',
     icon: 'docentes',

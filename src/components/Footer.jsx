@@ -23,11 +23,6 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/contacto" className="text-white/80 hover:text-white">
-                Contacto
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -38,15 +33,15 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {quickAccess.map((item) => (
               <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white/80 hover:text-white"
-                >
-                  <Icon name={item.icon} className="h-4 w-4" />
-                  {item.label}
-                </a>
+                {item.to ? (
+                  <Link to={item.to} className="flex items-center gap-2 text-white/80 hover:text-white">
+                    <Icon name={item.icon} className="h-4 w-4" /> {item.label}
+                  </Link>
+                ) : (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/80 hover:text-white">
+                    <Icon name={item.icon} className="h-4 w-4" /> {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

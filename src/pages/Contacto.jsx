@@ -36,6 +36,11 @@ export default function Contacto() {
               <h3 className="text-sm font-semibold text-secondary">Dirección</h3>
               <p className="text-sm text-secondary/70">{site.address}</p>
             </div>
+            <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
+              <h3 className="text-sm font-semibold text-secondary">Ubicación</h3>
+              <p className="mt-2 text-sm text-secondary/70">Mapa pendiente de configurar con la dirección oficial de la institución.</p>
+            </div>
+            <p className="text-xs text-secondary/70">Los datos de contacto mostrados son de ejemplo y están pendientes de confirmación.</p>
           </div>
           <div className="flex items-start gap-3 rounded-2xl border border-gray-100 p-6 shadow-sm">
             <Icon name="phone" className="h-5 w-5 shrink-0 text-primary" />
