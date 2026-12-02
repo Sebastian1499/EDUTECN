@@ -16,7 +16,7 @@ export default function Blog() {
         <div className="mx-auto max-w-3xl px-6">
           <h1 className="text-3xl font-bold sm:text-4xl">Blog</h1>
           <p className="mt-4 text-white/85">
-            Entérate de lo que sucede en nuestra comunidad educativa.
+            Ejemplos de publicaciones pendientes de validación institucional.
           </p>
         </div>
       </section>

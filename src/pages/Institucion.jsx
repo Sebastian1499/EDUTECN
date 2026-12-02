@@ -1,4 +1,6 @@
 import Seo from '../components/Seo';
+import { Link } from 'react-router-dom';
+import { institutionPages } from '../data/portal';
 
 const values = [
   { title: 'Respeto', description: 'Valoramos la dignidad de cada miembro de la comunidad.' },
@@ -40,6 +42,18 @@ export default function Institucion() {
             formación en valores e innovación pedagógica en la región.
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <h2 className="text-2xl font-bold text-secondary">Conoce nuestra institución</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {institutionPages.map((page) => (
+            <Link key={page.slug} to={`/institucion/${page.slug}`} className="rounded-2xl border border-gray-100 p-6 font-semibold text-secondary shadow-sm hover:text-primary">
+              {page.title} →
+            </Link>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-secondary/70">La misión, visión y valores mostrados son contenido de ejemplo pendiente de validación institucional.</p>
       </section>
 
       <section className="bg-gray-50 py-16">

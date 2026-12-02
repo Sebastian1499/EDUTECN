@@ -1,16 +1,23 @@
-# React + Vite
+# EDUTECN
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portal institucional construido con React, Vite y React Router.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Instala Node.js compatible con las versiones indicadas en `package-lock.json`, ejecuta `npm ci` y después `npm run dev`. Para comprobar el proyecto usa `npm run build` y `npm run lint`. El sitio se publica en GitHub Pages al actualizar `main`.
 
-## React Compiler
+## Organización
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Inicio conserva el video institucional de `public/videos/hero-institucional.mp4`.
+- Las rutas institucionales están en `src/App.jsx`; los menús y páginas base están definidos en `src/data/portal.js`.
+- Las páginas internas muestran migas de pan generadas a partir de la navegación institucional.
+- Los programas y sus imágenes se mantienen en `src/data/siteData.js`. Cada programa tiene una página bajo `/programas/:slug`.
+- Las rutas anteriores `/inscripciones` y `/blog` siguen disponibles. Las áreas orientativas se encuentran en Programas.
+- Para agregar una publicación oficial, añade un objeto `{ id, category, title, excerpt, date }` a `publications` en `src/data/portal.js`. `category` debe coincidir con uno de los `slug` de `publicationPages`.
+- El despliegue usa `public/404.html` e `index.html` para recuperar las rutas internas en GitHub Pages.
 
-## Expanding the Oxlint configuration
+## Información pendiente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Los contenidos originales de misión, visión, valores, programas y proceso de admisión son ejemplos y deben validarse. Historia, normatividad, convenios, datos académicos, costos, calendario y contenidos de comunidad necesitan información oficial. Las publicaciones de `/blog` son ejemplos; las nuevas secciones de actualidad empiezan vacías.
+
+Los datos de contacto en `src/data/siteData.js` son de ejemplo. El formulario es una demostración y **no envía mensajes**. El mapa, WhatsApp y la agenda deben configurarse cuando se tengan los datos y enlaces oficiales. Q10 y Microsoft Teams enlazan a sus páginas generales, no a accesos institucionales específicos.

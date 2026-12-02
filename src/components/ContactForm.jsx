@@ -14,7 +14,7 @@ export default function ContactForm() {
       <div className="rounded-2xl bg-primary/5 p-8 text-center">
         <h3 className="text-lg font-semibold text-secondary">¡Gracias por escribirnos!</h3>
         <p className="mt-2 text-sm text-secondary/70">
-          Hemos recibido tu mensaje (demo visual). En la versión final te contactaremos pronto.
+          Este formulario es una demostración: tu mensaje no fue enviado.
         </p>
       </div>
     );

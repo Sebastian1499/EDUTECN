@@ -19,22 +19,6 @@ export default function ProgramsCarousel() {
               personal y profesionalmente.
             </p>
           </div>
-          <div className="hidden shrink-0 gap-2 sm:flex">
-            <button
-              type="button"
-              aria-label="Anterior"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-secondary hover:bg-white"
-            >
-              <Icon name="chevron-left" className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Siguiente"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-secondary hover:bg-white"
-            >
-              <Icon name="chevron-right" className="h-5 w-5" />
-            </button>
-          </div>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -59,6 +43,7 @@ export default function ProgramsCarousel() {
               <div className="p-6">
                 <h3 className="text-lg font-semibold text-secondary">{program.title}</h3>
                 <p className="mt-2 text-sm text-secondary/70">{program.description}</p>
+                <Link to={`/programas/${program.slug}`} className="mt-4 inline-block text-sm font-semibold text-primary">Ver programa →</Link>
               </div>
             </div>
           ))}

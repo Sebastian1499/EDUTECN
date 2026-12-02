@@ -7,6 +7,8 @@ import Inscripciones from './pages/Inscripciones'
 import Blog from './pages/Blog'
 import Contacto from './pages/Contacto'
 import NotFound from './pages/NotFound'
+import { InformationPage, ProgramPage, PublicationPage, SectionIndex } from './pages/PortalPages'
+import { admissionPages, communityPages, institutionPages, publicationPages } from './data/portal'
 
 function App() {
   return (
@@ -14,7 +16,16 @@ function App() {
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
         <Route path="institucion" element={<Institucion />} />
+        <Route path="institucion/:slug" element={<InformationPage pages={institutionPages} />} />
         <Route path="programas" element={<Programas />} />
+        <Route path="programas/:slug" element={<ProgramPage />} />
+        <Route path="admisiones" element={<SectionIndex title="Admisiones" description="Encuentra información para iniciar tu formación." pages={admissionPages} base="/admisiones" />} />
+        <Route path="admisiones/proceso-de-inscripcion" element={<Inscripciones />} />
+        <Route path="admisiones/:slug" element={<InformationPage pages={admissionPages} />} />
+        <Route path="comunidad" element={<SectionIndex title="Comunidad" description="Espacios y recursos para nuestra comunidad educativa." pages={communityPages} base="/comunidad" />} />
+        <Route path="comunidad/:slug" element={<InformationPage pages={communityPages} />} />
+        <Route path="noticias" element={<SectionIndex title="Noticias y Eventos" description="Conoce la actualidad de nuestra comunidad educativa." pages={publicationPages} base="/actualidad" />} />
+        <Route path="actualidad/:slug" element={<PublicationPage pages={publicationPages} />} />
         <Route path="inscripciones" element={<Inscripciones />} />
         <Route path="blog" element={<Blog />} />
         <Route path="contacto" element={<Contacto />} />

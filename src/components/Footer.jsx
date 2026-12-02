@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
 import { navLinks, quickAccess, site } from '../data/siteData';
 import Icon from './Icon';
-import logo from '../assets/EDUTECN_LOGO.jpg';
+import Logo3D from './Logo3D';
 
 export default function Footer() {
   return (
     <footer className="bg-secondary text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src={logo} alt={site.name} className="w-44" />
+          <Link to="/" aria-label={`${site.name}: ir al inicio`} className="footer-logo">
+            <Logo3D />
+          </Link>
         </div>
 
         <div>
@@ -23,11 +25,6 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/contacto" className="text-white/80 hover:text-white">
-                Contacto
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -38,15 +35,15 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {quickAccess.map((item) => (
               <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-white/80 hover:text-white"
-                >
-                  <Icon name={item.icon} className="h-4 w-4" />
-                  {item.label}
-                </a>
+                {item.to ? (
+                  <Link to={item.to} className="flex items-center gap-2 text-white/80 hover:text-white">
+                    <Icon name={item.icon} className="h-4 w-4" /> {item.label}
+                  </Link>
+                ) : (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/80 hover:text-white">
+                    <Icon name={item.icon} className="h-4 w-4" /> {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

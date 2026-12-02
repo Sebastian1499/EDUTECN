@@ -1,0 +1,104 @@
+import { Link, useParams } from 'react-router-dom';
+import PageBanner from '../components/PageBanner';
+import NotFound from './NotFound';
+import { programs } from '../data/siteData';
+import { publications } from '../data/portal';
+
+const card = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm';
+
+export function SectionIndex({ title, description, pages, base }) {
+  return (
+    <>
+      <PageBanner title={title} description={description} />
+      <section className="mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
+        {pages.map((page) => (
+          <Link className={`${card} transition-all hover:-translate-y-1 hover:shadow-lg`} key={page.slug} to={page.to || `${base}/${page.slug}`}>
+            <h2 className="text-lg font-semibold text-secondary">{page.title}</h2>
+            <span className="mt-3 inline-block text-sm font-medium text-primary">Conocer más →</span>
+          </Link>
+        ))}
+      </section>
+    </>
+  );
+}
+
+export function InformationPage({ pages }) {
+  const { slug } = useParams();
+  const page = pages.find((item) => item.slug === slug);
+  if (!page) return <NotFound />;
+  return (
+    <>
+      <PageBanner title={page.title} />
+      <section className="mx-auto max-w-4xl px-6 py-16">
+        <div className={card}>
+          <h2 className="text-xl font-semibold text-secondary">{page.title}</h2>
+          {page.text && <p className="mt-4 leading-relaxed text-secondary/80">{page.text}</p>}
+          {page.slug === 'mision' || page.slug === 'vision' ? (
+            <p className="mt-4 text-sm text-secondary/70">Contenido de ejemplo pendiente de validación institucional.</p>
+          ) : !page.text && (
+            <p className="mt-4 text-secondary/70">La información oficial de esta sección está pendiente de publicación. Para más detalles, contáctanos.</p>
+          )}
+          {page.externalUrl && (
+            <a href={page.externalUrl} target="_blank" rel="noopener noreferrer" className="button-primary mt-6">
+              Ir a {page.title}
+            </a>
+          )}
+          <Link to="/contacto" className="mt-6 block font-semibold text-primary">Contactar a EDUTECN →</Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ProgramPage() {
+  const { slug } = useParams();
+  const program = programs.find((item) => item.slug === slug);
+  if (!program) return <NotFound />;
+  const fields = ['Perfil ocupacional', 'Competencias', 'Duración', 'Modalidad', 'Campo laboral', 'Requisitos'];
+  return (
+    <>
+      <PageBanner title={program.title} description={program.description} />
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <img src={program.image} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+          <div>
+            <h2 className="text-2xl font-bold text-secondary">Descripción general</h2>
+            <p className="mt-4 text-secondary/80">{program.description}</p>
+            <p className="mt-3 text-sm text-secondary/70">La información académica oficial de este programa está pendiente de confirmación.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
+              <Link to="/contacto" className="button-outline">Contactar</Link>
+            </div>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {fields.map((field) => <div key={field} className={card}><h2 className="font-semibold text-secondary">{field}</h2><p className="mt-2 text-sm text-secondary/70">Información pendiente de confirmación. Consulta con admisiones.</p></div>)}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function PublicationPage({ pages }) {
+  const { slug } = useParams();
+  const page = pages.find((item) => item.slug === slug);
+  if (!page) return <NotFound />;
+  const posts = publications.filter((post) => post.category === slug);
+  return (
+    <>
+      <PageBanner title={page.title} description="Actualidad de la comunidad EDUTECN." />
+      <section className="mx-auto max-w-4xl px-6 py-16">
+        <div className={card}>
+          {posts.length ? posts.map((post) => (
+            <article key={post.id} className="mb-6">
+              <h2 className="text-xl font-semibold text-secondary">{post.title}</h2>
+              <p className="mt-2 text-sm text-secondary/70">{post.date}</p>
+              <p className="mt-2">{post.excerpt}</p>
+            </article>
+          )) : <p>Por ahora no hay publicaciones oficiales disponibles en esta sección.</p>}
+          <Link to="/noticias" className="mt-4 inline-block font-semibold text-primary">Ver toda la actualidad →</Link>
+        </div>
+      </section>
+    </>
+  );
+}
