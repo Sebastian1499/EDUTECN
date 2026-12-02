@@ -55,6 +55,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1E5EFF; outline-offs
 .logo3d-letter { clip-path: inset(37% 74.5% 40% 14.5%); }
 .logo3d-name { clip-path: inset(0 0 46.5% 34%); }
 .logo3d-tagline { clip-path: inset(53.5% 0 0 34%); }
+.footer-logo { position: relative; display: block; width: min(240px, 100%); height: 76px; overflow: hidden; border-radius: 12px; background: #FFFFFF; }
 .nav-toggle { display: none; color: #0B2E6B; cursor: pointer; }
 .mobile-nav { display: none; }
 
