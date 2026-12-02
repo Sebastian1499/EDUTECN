@@ -2,57 +2,61 @@ import { Link } from 'react-router-dom';
 import { programs } from '../data/siteData';
 import Icon from './Icon';
 
+const featuredSlugs = ['auxiliar-enfermeria', 'electricidad-industrial', 'sistemas'];
+const romanNumerals = ['I', 'II', 'III'];
+
 export default function ProgramsCarousel() {
+  const featuredPrograms = featuredSlugs.map((slug) => programs.find((program) => program.slug === slug))
+    .filter(Boolean);
+
   return (
-    <section id="portafolio" className="reveal py-20">
+    <section id="portafolio" className="programs-home">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="programs-heading reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary">
-              Programas
+            <span className="programs-eyebrow">
+              Programas técnicos
             </span>
-            <h2 className="mt-2 text-3xl font-bold text-secondary sm:text-4xl">
-              Elige el camino que quieres
+            <h2 className="programs-title mt-2">
+              <span>Elige el camino</span>
+              <span>que quieres</span>
             </h2>
-            <p className="mt-3 max-w-xl text-secondary/70">
+            <p className="mt-3 max-w-xl">
               Nuestros programas técnicos laborales te brindan las herramientas para crecer
               personal y profesionalmente.
             </p>
           </div>
+          <span className="programs-count">03 programas destacados</span>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {programs.slice(0, 3).map((program) => (
-            <div
+        <div className="program-grid">
+          {featuredPrograms.map((program, index) => (
+            <article
               key={program.title}
-              className="overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+              className="program-card"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="program-card-image">
                 <img
-                  src={program.image}
-                  alt={program.title}
-                  className="h-full w-full object-cover"
+                  src={program.programsHomeImage || program.homeImage}
+                  alt=""
                   loading="lazy"
                 />
-                <span
-                  className={`absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-xl shadow-md ${program.color}`}
-                >
-                  <Icon name={program.icon} className="h-6 w-6" />
-                </span>
+                <span className="program-category">{program.category}</span>
+                <span className="program-number" aria-label={`Programa ${romanNumerals[index]}`}>{romanNumerals[index]}</span>
               </div>
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-secondary">{program.title}</h3>
-                <p className="mt-2 text-sm text-secondary/70">{program.description}</p>
-                <Link to={`/programas/${program.slug}`} className="mt-4 inline-block text-sm font-semibold text-primary">Ver programa →</Link>
+              <div className="program-card-content">
+                <h3>{program.title}</h3>
+                <p>{program.description}</p>
+                <Link to={`/programas/${program.slug}`}>Conoce el programa <span aria-hidden="true">→</span></Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
         <div className="mt-10 text-center">
           <Link
             to="/programas"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
+            className="programs-all-link"
           >
             Ver todos los programas
             <Icon name="arrow-right" className="h-4 w-4" />

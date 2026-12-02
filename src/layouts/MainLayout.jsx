@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import FloatingContact from '../components/FloatingContact';
 import FloatingActions from '../components/FloatingActions';
 import Breadcrumbs from '../components/Breadcrumbs';
+import WelcomePopup from '../components/WelcomePopup';
 
 export default function MainLayout() {
   const { pathname, hash } = useLocation();
@@ -51,6 +52,7 @@ export default function MainLayout() {
       <Footer />
       <FloatingActions />
       <FloatingContact />
+      <WelcomePopup />
     </div>
   );
 }
