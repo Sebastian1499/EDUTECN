@@ -1,81 +1,109 @@
-import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { navLinks, site } from '../data/siteData';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { site } from '../data/siteData';
 import Icon from './Icon';
-import logo from '../assets/Gemini_Generated_Image_64dffr64dffr64df.jpg';
+import Logo3D from './Logo3D';
+
+const leftLinks = [
+  { label: 'Inicio', to: '/#inicio', section: 'inicio' },
+  { label: 'Nosotros', to: '/institucion' },
+  { label: 'Servicios', to: '/#servicios', section: 'servicios' },
+  { label: 'Admisiones', to: '/inscripciones' },
+];
+
+const rightLinks = [
+  { label: 'Comunidad', to: '/#comunidad', section: 'comunidad' },
+  { label: 'Noticias y Eventos', to: '/blog' },
+  { label: 'Cursos', to: '/programas' },
+  { label: 'Portafolio', to: '/#portafolio', section: 'portafolio' },
+  { label: 'Contacto', to: '/contacto', contact: true },
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('inicio');
+  const { pathname, hash } = useLocation();
 
-  const linkClasses = ({ isActive }) =>
-    `flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary ${
-      isActive ? 'text-primary' : 'text-secondary/80'
-    }`;
+  // Observa las secciones existentes sin alterar sus rutas ni su contenido.
+  useEffect(() => {
+    if (pathname !== '/' || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' },
+    );
+    ['inicio', 'servicios', 'portafolio', 'comunidad'].forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
 
-  const dropdownLinks = ['/institucion', '/programas'];
+  const scrollToSection = (section) => {
+    setOpen(false);
+    if (section && pathname === '/' && hash === `#${section}`) {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const renderLinks = (links) =>
+    links.map((link) => {
+      const active = link.section
+        ? pathname === '/' && activeSection === link.section
+        : pathname === link.to;
+      return (
+        <Link
+          key={link.label}
+          to={link.to}
+          onClick={() => scrollToSection(link.section)}
+          className={`nav-link${active ? ' is-active' : ''}${link.contact ? ' nav-contact' : ''}`}
+          aria-current={active ? (link.section ? 'location' : 'page') : undefined}
+        >
+          {link.label}
+        </Link>
+      );
+    });
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
-        <NavLink to="/" className="flex items-center">
-          <img src={logo} alt={site.name} className="h-24 w-auto py-2 sm:h-32" />
-        </NavLink>
-
-        <nav className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkClasses} end={link.to === '/'}>
-              {link.label}
-              {dropdownLinks.includes(link.to) && <Icon name="chevron-down" className="h-3.5 w-3.5" />}
-            </NavLink>
-          ))}
+    <header className="site-header">
+      <div className="nav-shell">
+        <nav className="nav-side nav-left" aria-label="Navegación principal izquierda">
+          {renderLinks(leftLinks)}
         </nav>
-
-        <div className="hidden items-center gap-4 lg:flex">
-          <button type="button" aria-label="Buscar" className="text-secondary/70 hover:text-primary">
-            <Icon name="search" className="h-5 w-5" />
-          </button>
-          <NavLink
-            to="/inscripciones"
-            className="flex items-center gap-1.5 rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-secondary/90"
-          >
-            Inscríbete
-            <Icon name="arrow-right" className="h-4 w-4" />
-          </NavLink>
-        </div>
-
+        <Link
+          to="/#inicio"
+          className="nav-logo"
+          aria-label={`${site.name}: ir al inicio`}
+          onClick={() => {
+            setOpen(false);
+            if (pathname === '/') {
+              document.getElementById('inicio')?.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}
+        >
+          <Logo3D />
+        </Link>
+        <nav className="nav-side nav-right" aria-label="Navegación principal derecha">
+          {renderLinks(rightLinks)}
+        </nav>
         <button
           type="button"
-          className="text-secondary lg:hidden"
-          aria-label="Abrir menú"
-          onClick={() => setOpen((v) => !v)}
+          className="nav-toggle"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((value) => !value)}
         >
           <Icon name={open ? 'close' : 'menu'} className="h-7 w-7" />
         </button>
       </div>
-
       {open && (
-        <div className="border-t border-gray-100 bg-white px-6 pb-4 lg:hidden">
-          <nav className="flex flex-col gap-3 pt-3">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={linkClasses}
-                end={link.to === '/'}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/inscripciones"
-              onClick={() => setOpen(false)}
-              className="mt-2 w-fit rounded-full bg-secondary px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Inscríbete
-            </NavLink>
-          </nav>
-        </div>
+        <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegación móvil">
+          {renderLinks([...leftLinks, ...rightLinks])}
+        </nav>
       )}
     </header>
   );

@@ -1,6 +1,6 @@
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
-import StatsBar from '../components/StatsBar';
+import TrainingAreas from '../components/TrainingAreas';
 import FeatureGrid from '../components/FeatureGrid';
 import ProgramsCarousel from '../components/ProgramsCarousel';
 import BadgesBar from '../components/BadgesBar';
@@ -14,7 +14,8 @@ export default function Home() {
         description="EDUTECN: calidad educativa que enciende sueños e ilumina vidas. Educación técnica para transformar tus oportunidades."
       />
       <Hero />
-      <StatsBar />
+      {/* StatsBar permanece disponible hasta contar con cifras verificadas. */}
+      <TrainingAreas />
       <FeatureGrid />
       <ProgramsCarousel />
       <BadgesBar />

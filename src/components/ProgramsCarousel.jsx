@@ -4,7 +4,7 @@ import Icon from './Icon';
 
 export default function ProgramsCarousel() {
   return (
-    <section className="py-20">
+    <section id="portafolio" className="reveal py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>

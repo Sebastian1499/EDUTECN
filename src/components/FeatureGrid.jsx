@@ -4,7 +4,7 @@ import Icon from './Icon';
 
 export default function FeatureGrid() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20">
+    <section id="servicios" className="reveal mx-auto max-w-7xl px-6 py-20">
       <div className="mx-auto max-w-2xl text-center">
         <span className="text-xs font-semibold uppercase tracking-wide text-primary">
           Encuentra lo que necesitas
