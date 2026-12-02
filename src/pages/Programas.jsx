@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import Icon from '../components/Icon';
+import TrainingAreas from '../components/TrainingAreas';
 import { programs } from '../data/siteData';
 
 export default function Programas() {
@@ -32,6 +33,9 @@ export default function Programas() {
               </span>
               <h3 className="mt-4 text-lg font-semibold text-secondary">{program.title}</h3>
               <p className="mt-2 text-sm text-secondary/70">{program.description}</p>
+              <Link to={`/programas/${program.slug}`} className="mt-4 inline-block text-sm font-semibold text-primary">
+                Ver programa →
+              </Link>
             </div>
           ))}
         </div>
@@ -46,6 +50,7 @@ export default function Programas() {
           </Link>
         </div>
       </section>
+      <TrainingAreas />
     </>
   );
 }

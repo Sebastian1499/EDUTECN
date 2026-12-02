@@ -10,7 +10,10 @@ export default function MainLayout() {
 
   // Permite navegar a una sección de Inicio también desde las demás rutas.
   useEffect(() => {
-    if (!hash) return;
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     const frame = requestAnimationFrame(() => {
       document.getElementById(hash.slice(1))?.scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -39,7 +42,7 @@ export default function MainLayout() {
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar key={pathname} />
       <main className="flex-1">
         <Outlet />
       </main>
