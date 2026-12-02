@@ -10,6 +10,7 @@ Instala Node.js compatible con las versiones indicadas en `package-lock.json`, e
 
 - Inicio conserva el video institucional de `public/videos/hero-institucional.mp4`.
 - Las rutas institucionales están en `src/App.jsx`; los menús y páginas base están definidos en `src/data/portal.js`.
+- Las páginas internas muestran migas de pan generadas a partir de la navegación institucional.
 - Los programas y sus imágenes se mantienen en `src/data/siteData.js`. Cada programa tiene una página bajo `/programas/:slug`.
 - Las rutas anteriores `/inscripciones` y `/blog` siguen disponibles. Las áreas orientativas se encuentran en Programas.
 - Para agregar una publicación oficial, añade un objeto `{ id, category, title, excerpt, date }` a `publications` en `src/data/portal.js`. `category` debe coincidir con uno de los `slug` de `publicationPages`.

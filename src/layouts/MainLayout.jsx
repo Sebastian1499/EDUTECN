@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FloatingContact from '../components/FloatingContact';
 import FloatingActions from '../components/FloatingActions';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function MainLayout() {
   const { pathname, hash } = useLocation();
@@ -44,6 +45,7 @@ export default function MainLayout() {
     <div className="relative flex min-h-screen flex-col">
       <Navbar key={pathname} />
       <main className="flex-1">
+        <Breadcrumbs />
         <Outlet />
       </main>
       <Footer />
