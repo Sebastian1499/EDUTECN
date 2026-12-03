@@ -84,6 +84,9 @@ export const features = [
 export const programs = [
   {
     slug: 'auxiliar-enfermeria',
+    category: 'Salud',
+    homeImage: `${import.meta.env.BASE_URL}images/enfermeria.jpg`,
+    programsHomeImage: `${import.meta.env.BASE_URL}images/programa-enfermeria.jfif`,
     title: 'Técnico en Auxiliar de Enfermería',
     description: 'Cuida, acompaña y haz la diferencia en la vida de los demás.',
     icon: 'salud',
@@ -92,6 +95,8 @@ export const programs = [
   },
   {
     slug: 'electricidad-industrial',
+    category: 'Industria',
+    homeImage: `${import.meta.env.BASE_URL}images/electricidad.jpg`,
     title: 'Técnico en Electricidad Industrial',
     description: 'Aprende, practica y desarrolla tu talento técnico.',
     icon: 'electricidad',
@@ -100,6 +105,9 @@ export const programs = [
   },
   {
     slug: 'sistemas',
+    category: 'Tecnología',
+    homeImage: `${import.meta.env.BASE_URL}images/sistemas.jpg`,
+    programsHomeImage: `${import.meta.env.BASE_URL}images/programa-sistemas.jfif`,
     title: 'Técnico en Sistemas',
     description: 'Conviértete en el profesional que el mundo digital necesita.',
     icon: 'sistemas',
@@ -108,6 +116,8 @@ export const programs = [
   },
   {
     slug: 'auxiliar-contable-financiero',
+    category: 'Contabilidad',
+    homeImage: `${import.meta.env.BASE_URL}images/contabilidad.jpg`,
     title: 'Técnico en Auxiliar Contable y Financiero',
     description: 'Domina las herramientas contables que exigen las empresas hoy.',
     icon: 'pagos',
@@ -116,6 +126,8 @@ export const programs = [
   },
   {
     slug: 'auxiliar-administrativo',
+    category: 'Administración',
+    homeImage: `${import.meta.env.BASE_URL}images/administracion.jpg`,
     title: 'Técnico en Auxiliar Administrativo',
     description: 'Fortalece tus habilidades de gestión y organización empresarial.',
     icon: 'practicas',
@@ -124,6 +136,8 @@ export const programs = [
   },
   {
     slug: 'talento-humano',
+    category: 'Talento humano',
+    homeImage: `${import.meta.env.BASE_URL}images/talento-humano.jpg`,
     title: 'Técnico en Talento Humano',
     description: 'Aprende a gestionar el activo más importante de toda organización.',
     icon: 'docentes',

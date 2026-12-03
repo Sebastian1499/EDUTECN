@@ -5,11 +5,12 @@ import Logo3D from './Logo3D';
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="site-footer text-white">
+      <span className="footer-watermark" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" aria-label={`${site.name}: ir al inicio`} className="footer-logo">
-            <Logo3D />
+            <Logo3D variant="light" />
           </Link>
         </div>
 
@@ -70,7 +71,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">
+      <div className="relative border-t border-white/10 py-5 text-center text-xs text-white/60">
         © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
       </div>
     </footer>
