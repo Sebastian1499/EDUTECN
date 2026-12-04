@@ -2,6 +2,7 @@ import Seo from '../components/Seo';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProgramsCarousel from '../components/ProgramsCarousel';
+import LanguageFeature from '../components/LanguageFeature';
 import BadgesBar from '../components/BadgesBar';
 import { Connect, Differences, ImpactBand } from '../components/HomeExperience';
 
@@ -28,6 +29,7 @@ export default function Home() {
         </div>
       </section>
       <BadgesBar />
+      <LanguageFeature />
       <ProgramsCarousel />
       <ImpactBand />
       <Differences />

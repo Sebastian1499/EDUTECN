@@ -10,6 +10,11 @@ export const institutionPages = [
   { slug: 'convenios', title: 'Convenios' },
 ];
 
+export const languagePages = [
+  { slug: 'cursos-ingles', title: 'Cursos de Inglés' },
+  { slug: 'toefl', title: 'Certificaciones TOEFL' },
+];
+
 export const admissionPages = [
   { slug: 'proceso-de-inscripcion', title: 'Proceso de Inscripción', to: '/inscripciones' },
   { slug: 'requisitos', title: 'Requisitos' },
@@ -48,6 +53,7 @@ export const navigation = [
     { label: 'Todos los Programas', to: '/programas' },
     ...programs.map((program) => ({ label: program.title, to: `/programas/${program.slug}` })),
   ] },
+  { label: 'Centro de Idiomas', to: '/centro-idiomas', children: children(languagePages, '/centro-idiomas') },
   { label: 'Admisiones', to: '/admisiones', children: children(admissionPages, '/admisiones') },
   { label: 'Comunidad', to: '/comunidad', children: children(communityPages, '/comunidad') },
   { label: 'Noticias y Eventos', to: '/noticias', children: children(publicationPages, '/actualidad') },

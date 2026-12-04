@@ -50,11 +50,11 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <nav className="nav-side nav-left" aria-label="Navegación principal izquierda">{renderLinks(navigation.slice(0, 3))}</nav>
+        <nav className="nav-side nav-left" aria-label="Navegación principal izquierda">{renderLinks(navigation.slice(0, 4))}</nav>
         <Link to="/" className="nav-logo" aria-label={`${site.name}: ir al inicio`} onClick={() => setOpen(false)}>
           <Logo3D />
         </Link>
-        <nav className="nav-side nav-right" aria-label="Navegación principal derecha">{renderLinks(navigation.slice(3))}</nav>
+        <nav className="nav-side nav-right" aria-label="Navegación principal derecha">{renderLinks(navigation.slice(4))}</nav>
         <button type="button" className="nav-toggle" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open}
           aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
           <Icon name={open ? 'close' : 'menu'} className="h-7 w-7" />

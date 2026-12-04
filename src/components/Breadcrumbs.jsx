@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { navigation } from '../data/portal';
+import { englishLevels } from '../data/idiomas';
 
 export default function Breadcrumbs() {
   const { pathname } = useLocation();
@@ -7,6 +8,7 @@ export default function Breadcrumbs() {
   if (path === '/') return null;
 
   const lookupPath = path === '/admisiones/proceso-de-inscripcion' ? '/inscripciones' : path;
+  const level = englishLevels.find((item) => path === `/centro-idiomas/cursos-ingles/${item.slug}`);
   const group = navigation.find((item) =>
     item.to === lookupPath || item.children?.some((child) => child.to === lookupPath),
   );
@@ -18,7 +20,7 @@ export default function Breadcrumbs() {
   const child = group?.children?.find((item) => item.to === lookupPath);
   const current = group?.to === lookupPath
     ? group.label
-    : child?.label || (path === '/blog' ? 'Blog' : 'Página no encontrada');
+    : child?.label || (level ? `Nivel ${level.name}` : path === '/blog' ? 'Blog' : 'Página no encontrada');
   const showParent = parent && parent.to !== lookupPath;
 
   return (
@@ -29,6 +31,12 @@ export default function Breadcrumbs() {
           <li className="flex items-center gap-2">
             <span aria-hidden="true">/</span>
             <Link className="text-primary hover:underline" to={parent.to}>{parent.label}</Link>
+          </li>
+        )}
+        {level && (
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true">/</span>
+            <Link className="text-primary hover:underline" to="/centro-idiomas/cursos-ingles">Cursos de Inglés</Link>
           </li>
         )}
         <li className="flex items-center gap-2">

@@ -7,8 +7,9 @@ import Inscripciones from './pages/Inscripciones'
 import Blog from './pages/Blog'
 import Contacto from './pages/Contacto'
 import NotFound from './pages/NotFound'
+import { EnglishCourses, EnglishLevel, Toefl } from './pages/CentroIdiomas'
 import { InformationPage, ProgramPage, PublicationPage, SectionIndex } from './pages/PortalPages'
-import { admissionPages, communityPages, institutionPages, publicationPages } from './data/portal'
+import { admissionPages, communityPages, institutionPages, languagePages, publicationPages } from './data/portal'
 
 function App() {
   return (
@@ -19,6 +20,10 @@ function App() {
         <Route path="institucion/:slug" element={<InformationPage pages={institutionPages} />} />
         <Route path="programas" element={<Programas />} />
         <Route path="programas/:slug" element={<ProgramPage />} />
+        <Route path="centro-idiomas" element={<SectionIndex title="Centro de Idiomas" description="Explora nuestros cursos de inglés e información sobre TOEFL." pages={languagePages} base="/centro-idiomas" />} />
+        <Route path="centro-idiomas/cursos-ingles" element={<EnglishCourses />} />
+        <Route path="centro-idiomas/cursos-ingles/:level" element={<EnglishLevel />} />
+        <Route path="centro-idiomas/toefl" element={<Toefl />} />
         <Route path="admisiones" element={<SectionIndex title="Admisiones" description="Encuentra información para iniciar tu formación." pages={admissionPages} base="/admisiones" />} />
         <Route path="admisiones/proceso-de-inscripcion" element={<Inscripciones />} />
         <Route path="admisiones/:slug" element={<InformationPage pages={admissionPages} />} />
