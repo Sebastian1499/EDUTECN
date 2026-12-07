@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="site-footer text-white">
       <span className="footer-watermark" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" aria-label={`${site.name}: ir al inicio`} className="footer-logo">
             <Logo3D variant="light" />

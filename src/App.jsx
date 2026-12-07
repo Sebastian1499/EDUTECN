@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Institucion from './pages/Institucion'
 import Programas from './pages/Programas'
 import Inscripciones from './pages/Inscripciones'
+import InscripcionesBachillerato from './pages/InscripcionesBachillerato'
 import Blog from './pages/Blog'
 import Contacto from './pages/Contacto'
 import NotFound from './pages/NotFound'
@@ -32,6 +33,7 @@ function App() {
         <Route path="noticias" element={<SectionIndex title="Noticias y Eventos" description="Conoce la actualidad de nuestra comunidad educativa." pages={publicationPages} base="/actualidad" />} />
         <Route path="actualidad/:slug" element={<PublicationPage pages={publicationPages} />} />
         <Route path="inscripciones" element={<Inscripciones />} />
+        <Route path="inscripciones-bachillerato" element={<InscripcionesBachillerato />} />
         <Route path="blog" element={<Blog />} />
         <Route path="contacto" element={<Contacto />} />
         <Route path="*" element={<NotFound />} />
