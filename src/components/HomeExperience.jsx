@@ -45,11 +45,25 @@ export function ImpactBand() {
   return (
     <section className="impact-band" ref={bandRef}>
       <img src={programs[5].homeImage} alt="" loading="lazy" />
+      <span className="impact-word" aria-hidden="true">GRADÚATE</span>
+      <svg className="impact-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#fff" strokeWidth="2">
+          <polygon points="100,6 150,18 188,56 194,100 182,146 144,184 100,194 56,184 18,146 6,100 12,56 50,18" />
+          <polygon points="100,34 134,44 160,70 168,100 158,132 130,158 100,166 70,158 42,132 32,100 40,70 66,44" />
+          <path d="M100 6V34M188 56l-28 14M182 146l-24-14M100 194v-28M18 146l24-14M12 56l28 14" />
+        </g>
+        <text x="100" y="124" textAnchor="middle" fontFamily="Georgia, serif" fontSize="72" fontWeight="700" fill="#fff">T</text>
+      </svg>
       <div className="impact-content reveal">
-        <span className="home-eyebrow">Educación que transforma</span>
-        <h2>Transformamos oportunidades en proyectos de vida</h2>
-        <p>Formamos talento preparado para los desafíos del mundo laboral.</p>
-        <Link to="/institucion" className="impact-link">Conoce EDUTECN <span aria-hidden="true">→</span></Link>
+        <span className="impact-eyebrow">Bachillerato para jóvenes y adultos</span>
+        <h2>
+          <span>¿No terminaste tu</span>
+          <strong>Bachillerato?</strong>
+        </h2>
+        <Link to="/inscripciones-bachillerato" className="impact-cta">
+          Finaliza tu bachillerato <span aria-hidden="true">→</span>
+        </Link>
+        <p className="impact-note">Inscripciones abiertas para jóvenes y adultos.</p>
       </div>
     </section>
   );

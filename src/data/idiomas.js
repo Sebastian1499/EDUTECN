@@ -1,6 +1,8 @@
 const image = (name) => `${import.meta.env.BASE_URL}images/${name}`;
 
 export const languageImage = image('idiomas-aprendizaje.jpg');
+// Imagen del banner del Home; si el archivo no existe se usa languageImage.
+export const languageBannerImage = image('idiomas-banner.jpg');
 
 export const englishLevels = [
   {

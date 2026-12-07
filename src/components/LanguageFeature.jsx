@@ -1,30 +1,41 @@
 import { Link } from 'react-router-dom';
-import { languageImage } from '../data/idiomas';
-import Icon from './Icon';
+import { languageBannerImage, languageImage } from '../data/idiomas';
+
+const levels = [
+  { code: 'A1', name: 'Principiante', tone: '#1E5EFF' },
+  { code: 'A2', name: 'Básico', tone: '#4A3FA8' },
+  { code: 'B1', name: 'Pre-Intermedio', tone: '#6B3A9A' },
+  { code: 'B2', name: 'Intermedio', tone: '#8E2A4F' },
+  { code: 'C1', name: 'Avanzado', tone: '#D62828' },
+];
 
 export default function LanguageFeature() {
   return (
-    <section className="bg-gray-50 py-20 sm:py-24" aria-labelledby="idiomas-title">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
-        <div className="reveal">
-          <span className="institution-eyebrow">Una nueva forma de conectar</span>
-          <h2 id="idiomas-title" className="mt-4 text-4xl font-extrabold tracking-tight text-secondary sm:text-5xl">
-            Centro de Idiomas
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-secondary/75">
-            Aprende inglés desde niveles básicos hasta avanzados y fortalece tus oportunidades académicas y laborales.
-          </p>
-          <ul className="mt-7 grid gap-3 text-sm font-semibold text-secondary sm:grid-cols-2">
-            <li className="flex items-center gap-3"><Icon name="globe" className="h-5 w-5 shrink-0 text-primary" /> Niveles de A1 a C1</li>
-            <li className="flex items-center gap-3"><Icon name="biblioteca" className="h-5 w-5 shrink-0 text-primary" /> Habilidades comunicativas</li>
-            <li className="flex items-center gap-3"><Icon name="oportunidades" className="h-5 w-5 shrink-0 text-primary" /> Desarrollo académico y laboral</li>
+    <section className="language-section" aria-labelledby="idiomas-title">
+      <div className="language-banner reveal">
+        <div
+          className="language-media"
+          role="img"
+          aria-label="Estudiante de inglés con la bandera del Reino Unido, el Big Ben y una cabina telefónica de fondo"
+          style={{
+            '--language-banner-image': `url("${languageBannerImage}")`,
+            '--language-fallback-image': `url("${languageImage}")`,
+          }}
+        />
+        <div className="language-content">
+          <h2 id="idiomas-title" className="language-title">Centro de Idiomas</h2>
+          <p className="language-subtitle">Aprende Inglés</p>
+          <ul className="language-levels">
+            {levels.map((level) => (
+              <li key={level.code} className="language-level" style={{ '--tone': level.tone }}>
+                <strong>{level.code}</strong>
+                <span>{level.name}</span>
+              </li>
+            ))}
           </ul>
-          <Link to="/centro-idiomas/cursos-ingles" className="institution-cta">
-            Conoce nuestros cursos <span aria-hidden="true">→</span>
+          <Link to="/centro-idiomas/cursos-ingles" className="language-cta">
+            Comienza a aprender
           </Link>
-        </div>
-        <div className="overflow-hidden rounded-2xl shadow-xl">
-          <img className="aspect-[16/10] w-full object-cover" src={languageImage} alt="Personas estudiando juntas" loading="lazy" />
         </div>
       </div>
     </section>
