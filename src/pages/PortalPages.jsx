@@ -64,7 +64,15 @@ export function ProgramPage() {
       <PageBanner title={program.title} description={program.description} />
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid items-center gap-8 md:grid-cols-2">
-          <img src={program.image} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+          <img
+            src={program.image}
+            alt={`${program.title} - formación técnica`}
+            className="aspect-video w-full rounded-2xl object-cover"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = program.homeImage;
+            }}
+          />
           <div>
             <h2 className="text-2xl font-bold text-secondary">Descripción general</h2>
             <p className="mt-4 text-secondary/80">{program.description}</p>
