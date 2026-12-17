@@ -4,8 +4,9 @@ import { institutionPages } from '../data/portal';
 
 const values = [
   { title: 'Respeto', description: 'Valoramos la dignidad de cada miembro de la comunidad.' },
-  { title: 'Excelencia', description: 'Buscamos la mejora continua en todo lo que hacemos.' },
   { title: 'Responsabilidad', description: 'Formamos personas comprometidas con sus deberes.' },
+  { title: 'Honestidad', description: 'Actuamos con transparencia, integridad y coherencia.' },
+  { title: 'Compromiso', description: 'Dedicamos esfuerzo y disciplina al logro de las metas individuales y colectivas.' },
   { title: 'Solidaridad', description: 'Promovemos el trabajo en equipo y el apoyo mutuo.' },
 ];
 
@@ -31,15 +32,13 @@ export default function Institucion() {
         <div className="rounded-2xl border border-gray-100 p-8 shadow-sm">
           <h2 className="text-xl font-semibold text-secondary">Misión</h2>
           <p className="mt-3 text-sm text-secondary/70">
-            Formar técnicos laborales competentes, con valores éticos y enfoque práctico,
-            preparándolos para responder a las necesidades del mundo laboral actual.
+            Ofrecer programas de formación en educación para el trabajo y el desarrollo humano que fortalezcan las competencias laborales, técnicas y sociales de los estudiantes y les permitan integrarse de manera efectiva al sector productivo.
           </p>
         </div>
         <div className="rounded-2xl border border-gray-100 p-8 shadow-sm">
           <h2 className="text-xl font-semibold text-secondary">Visión</h2>
           <p className="mt-3 text-sm text-secondary/70">
-            Ser reconocidos como una institución educativa líder, referente en calidad académica,
-            formación en valores e innovación pedagógica en la región.
+            Para el año 2030 ser una institución reconocida en Bogotá y especialmente en la localidad de Kennedy por la calidad de sus procesos formativos, su pertinencia con el sector productivo y su compromiso con la formación de talento humano competente, ético y emprendedor.
           </p>
         </div>
       </section>
@@ -53,7 +52,6 @@ export default function Institucion() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-sm text-secondary/70">La misión, visión y valores mostrados son contenido de ejemplo pendiente de validación institucional.</p>
       </section>
 
       <section className="bg-gray-50 py-16">
@@ -61,7 +59,7 @@ export default function Institucion() {
           <h2 className="text-center text-2xl font-bold text-secondary sm:text-3xl">
             Nuestros valores
           </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {values.map((value) => (
               <div key={value.title} className="rounded-2xl bg-white p-6 text-center shadow-sm">
                 <h3 className="font-semibold text-secondary">{value.title}</h3>

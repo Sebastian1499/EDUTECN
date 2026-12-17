@@ -60,7 +60,6 @@ export default function StatsBar() {
           </div>
         ))}
       </div>
-      <p className="stats-note">Cifras de ejemplo, pendientes de confirmación institucional.</p>
     </section>
   );
 }

@@ -4,9 +4,8 @@ import { languageBannerImage, languageImage } from '../data/idiomas';
 const levels = [
   { code: 'A1', name: 'Principiante', tone: '#1E5EFF' },
   { code: 'A2', name: 'Básico', tone: '#4A3FA8' },
-  { code: 'B1', name: 'Pre-Intermedio', tone: '#6B3A9A' },
-  { code: 'B2', name: 'Intermedio', tone: '#8E2A4F' },
-  { code: 'C1', name: 'Avanzado', tone: '#D62828' },
+  { code: 'B1', name: 'Intermedio', tone: '#6B3A9A' },
+  { code: 'B2', name: 'Intermedio alto', tone: '#D62828' },
 ];
 
 export default function LanguageFeature() {

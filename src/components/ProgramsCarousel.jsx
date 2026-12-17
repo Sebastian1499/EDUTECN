@@ -4,20 +4,16 @@ import { programs } from '../data/siteData';
 import Icon from './Icon';
 
 const featuredSlugs = [
-  'auxiliar-enfermeria',
-  'electricidad-industrial',
-  'sistemas',
-  'auxiliar-contable-financiero',
-  'auxiliar-administrativo',
-  'talento-humano',
+  'seguridad-ocupacional',
+  'analisis-desarrollo-software',
+  'cuidado-mascotas-clinica-veterinaria',
+  'procesos-administrativos',
 ];
 const tones = {
-  'auxiliar-enfermeria': '#E0457B',
-  'electricidad-industrial': '#F0A100',
-  sistemas: '#1E5EFF',
-  'auxiliar-contable-financiero': '#0E9AA7',
-  'auxiliar-administrativo': '#7B3FC4',
-  'talento-humano': '#D62828',
+  'seguridad-ocupacional': '#F0A100',
+  'analisis-desarrollo-software': '#1E5EFF',
+  'cuidado-mascotas-clinica-veterinaria': '#E0457B',
+  'procesos-administrativos': '#7B3FC4',
 };
 const AUTOPLAY_MS = 4000;
 
