@@ -33,9 +33,7 @@ export function InformationPage({ pages }) {
         <div className={card}>
           <h2 className="text-xl font-semibold text-secondary">{page.title}</h2>
           {page.text && <p className="mt-4 leading-relaxed text-secondary/80">{page.text}</p>}
-          {page.slug === 'mision' || page.slug === 'vision' ? (
-            <p className="mt-4 text-sm text-secondary/70">Contenido de ejemplo pendiente de validación institucional.</p>
-          ) : !page.text && (
+          {!page.text && (
             <p className="mt-4 text-secondary/70">La información oficial de esta sección está pendiente de publicación. Para más detalles, contáctanos.</p>
           )}
           {page.externalUrl && (
@@ -54,17 +52,31 @@ export function ProgramPage() {
   const { slug } = useParams();
   const program = programs.find((item) => item.slug === slug);
   if (!program) return <NotFound />;
-  const fields = ['Perfil ocupacional', 'Competencias', 'Duración', 'Modalidad', 'Campo laboral', 'Requisitos'];
+  const fields = [
+    { title: 'Duración', text: program.duration },
+    { title: 'Modalidad', text: program.modality },
+    { title: 'Horarios', text: program.schedule },
+    { title: 'Plataforma', text: program.platform },
+    { title: 'Resolución', text: program.resolution },
+  ].filter((field) => field.text);
   return (
     <>
       <PageBanner title={program.title} description={program.description} />
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid items-center gap-8 md:grid-cols-2">
-          <img src={program.image} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+          <img
+            src={program.image}
+            alt={`${program.title} - formación técnica`}
+            className="aspect-video w-full rounded-2xl object-cover"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = program.homeImage;
+            }}
+          />
           <div>
             <h2 className="text-2xl font-bold text-secondary">Descripción general</h2>
             <p className="mt-4 text-secondary/80">{program.description}</p>
-            <p className="mt-3 text-sm text-secondary/70">La información académica oficial de este programa está pendiente de confirmación.</p>
+            {program.objectives && <p className="mt-3 text-sm leading-relaxed text-secondary/70">{program.objectives}</p>}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
               <Link to="/contacto" className="button-outline">Contactar</Link>
@@ -72,8 +84,49 @@ export function ProgramPage() {
           </div>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {fields.map((field) => <div key={field} className={card}><h2 className="font-semibold text-secondary">{field}</h2><p className="mt-2 text-sm text-secondary/70">Información pendiente de confirmación. Consulta con admisiones.</p></div>)}
+          {fields.map((field) => <div key={field.title} className={card}><h2 className="font-semibold text-secondary">{field.title}</h2><p className="mt-2 text-sm text-secondary/70">{field.text}</p></div>)}
         </div>
+        {program.curriculum && (
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {program.curriculum.map((subjects, index) => (
+              <div key={index} className={card}>
+                <h2 className="font-semibold text-secondary">{index === 0 ? 'Primer semestre' : 'Segundo semestre'}</h2>
+                <ul className="mt-3 space-y-2 text-sm text-secondary/70">
+                  {subjects.map((subject) => <li key={subject} className="border-b border-gray-100 pb-2 last:border-0">{subject}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {program.profile && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Perfil del egresado</h2>
+            <p className="mt-2 text-sm leading-relaxed text-secondary/70">{program.profile}</p>
+          </div>
+        )}
+        {program.competencies?.length && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Competencias desarrolladas</h2>
+            <ul className="mt-3 space-y-2 text-sm text-secondary/70">
+              {program.competencies.map((competency) => <li key={competency} className="list-disc pl-4">{competency}</li>)}
+            </ul>
+          </div>
+        )}
+        {(program.requirements || program.certificate) && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Requisitos y certificación</h2>
+            {program.requirements && <p className="mt-2 text-sm text-secondary/70"><strong>Documentos:</strong> {program.requirements}</p>}
+            {program.certificate && <p className="mt-2 text-sm text-secondary/70"><strong>Certificado:</strong> {program.certificate}</p>}
+          </div>
+        )}
+        {program.occupations?.length && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Campo laboral y ocupaciones relacionadas</h2>
+            <ul className="mt-3 grid gap-2 text-sm text-secondary/70 sm:grid-cols-2">
+              {program.occupations.map((occupation) => <li key={occupation} className="list-disc pl-4">{occupation}</li>)}
+            </ul>
+          </div>
+        )}
       </section>
     </>
   );

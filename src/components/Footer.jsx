@@ -61,11 +61,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Icon name="phone" className="h-4 w-4 shrink-0" />
-              {site.phone}
-            </li>
-            <li className="flex items-center gap-2">
-              <Icon name="mail" className="h-4 w-4 shrink-0" />
-              {site.email}
+              {site.phoneNumbers.join(' · ')}
             </li>
           </ul>
         </div>

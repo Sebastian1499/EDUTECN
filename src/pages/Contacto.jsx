@@ -1,7 +1,7 @@
 import Seo from '../components/Seo';
 import ContactForm from '../components/ContactForm';
 import Icon from '../components/Icon';
-import { site } from '../data/siteData';
+import { site, socialLinks } from '../data/siteData';
 
 export default function Contacto() {
   return (
@@ -35,26 +35,38 @@ export default function Contacto() {
             <div>
               <h3 className="text-sm font-semibold text-secondary">Dirección</h3>
               <p className="text-sm text-secondary/70">{site.address}</p>
+              {site.mapUrl && (
+                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-primary">
+                  Ver ubicación
+                </a>
+              )}
             </div>
-            <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-secondary">Ubicación</h3>
-              <p className="mt-2 text-sm text-secondary/70">Mapa pendiente de configurar con la dirección oficial de la institución.</p>
-            </div>
-            <p className="text-xs text-secondary/70">Los datos de contacto mostrados son de ejemplo y están pendientes de confirmación.</p>
           </div>
           <div className="flex items-start gap-3 rounded-2xl border border-gray-100 p-6 shadow-sm">
             <Icon name="phone" className="h-5 w-5 shrink-0 text-primary" />
             <div>
-              <h3 className="text-sm font-semibold text-secondary">Teléfono</h3>
-              <p className="text-sm text-secondary/70">{site.phone}</p>
+              <h3 className="text-sm font-semibold text-secondary">Teléfonos y WhatsApp</h3>
+              <div className="mt-1 space-y-1 text-sm text-secondary/70">
+                {site.phoneNumbers.map((phone) => <p key={phone}>{phone}</p>)}
+              </div>
+              <p className="mt-2 text-xs text-secondary/70">{site.officeHours}</p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <Icon name="mail" className="h-5 w-5 shrink-0 text-primary" />
-            <div>
-              <h3 className="text-sm font-semibold text-secondary">Correo</h3>
-              <p className="text-sm text-secondary/70">{site.email}</p>
+          {socialLinks.length > 0 && (
+            <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
+              <h3 className="text-sm font-semibold text-secondary">Redes sociales</h3>
+              <div className="mt-2 flex flex-wrap gap-3">
+                {socialLinks.map((social) => (
+                  <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary">
+                    {social.label}
+                  </a>
+                ))}
+              </div>
             </div>
+          )}
+          <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-secondary">Atención institucional</h3>
+            <p className="mt-2 text-sm text-secondary/70">Alexandra Contreras atiende las consultas del portal en el horario indicado por la institución.</p>
           </div>
         </div>
       </section>

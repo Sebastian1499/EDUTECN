@@ -2,20 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { programs } from '../data/siteData';
 
+const programImage = (slug) =>
+  programs.find((program) => program.slug === slug)?.homeImage || programs[0]?.homeImage;
+
 const differences = [
-  { title: 'Formación práctica', description: 'Descubre una formación que conecta el aprendizaje con situaciones del mundo laboral.', image: programs[1].homeImage, to: '/programas' },
-  { title: 'Convenios empresariales', description: 'Conoce la información institucional sobre nuestras relaciones con el sector empresarial.', image: programs[5].homeImage, to: '/institucion/convenios' },
-  { title: 'Docentes especializados', description: 'Explora nuestra propuesta académica y el acompañamiento en tu proceso de formación.', image: programs[0].homeImage, to: '/institucion' },
-  { title: 'Certificación laboral', description: 'Conoce los programas técnicos laborales y consulta sus características con admisiones.', image: programs[3].homeImage, to: '/programas' },
-  { title: 'Acompañamiento académico', description: 'Encuentra orientación para dar el siguiente paso en tu formación.', image: programs[4].homeImage, to: '/contacto' },
-  { title: 'Empleabilidad', description: 'Prepárate para desarrollar habilidades orientadas a los desafíos del mundo laboral.', image: programs[2].homeImage, to: '/programas' },
+  { title: 'Formación práctica', description: 'Descubre una formación que conecta el aprendizaje con situaciones del mundo laboral.', image: programImage('analisis-desarrollo-software'), to: '/programas' },
+  { title: 'Convenios empresariales', description: 'Conoce la información institucional sobre nuestras relaciones con el sector empresarial.', image: programImage('procesos-administrativos'), to: '/institucion/convenios' },
+  { title: 'Docentes especializados', description: 'Explora nuestra propuesta académica y el acompañamiento en tu proceso de formación.', image: programImage('seguridad-ocupacional'), to: '/institucion' },
+  { title: 'Certificación laboral', description: 'Conoce los programas técnicos laborales y consulta sus características con admisiones.', image: programImage('procesos-administrativos'), to: '/programas' },
+  { title: 'Acompañamiento académico', description: 'Encuentra orientación para dar el siguiente paso en tu formación.', image: programImage('cuidado-mascotas-clinica-veterinaria'), to: '/contacto' },
+  { title: 'Empleabilidad', description: 'Prepárate para desarrollar habilidades orientadas a los desafíos del mundo laboral.', image: programImage('cuidado-mascotas-clinica-veterinaria'), to: '/programas' },
 ];
 
 const resources = [
-  { title: 'Admisiones', description: 'Da el primer paso hacia tu formación.', image: programs[0].homeImage, to: '/admisiones' },
-  { title: 'Noticias y Eventos', description: 'Conoce la actualidad de nuestra comunidad.', image: programs[4].homeImage, to: '/noticias' },
-  { title: 'Comunidad EDUTECN', description: 'Explora los espacios y recursos para ti.', image: programs[2].homeImage, to: '/comunidad' },
-  { title: 'Convenios Empresariales', description: 'Conoce nuestra relación con el sector productivo.', image: programs[5].homeImage, to: '/institucion/convenios' },
+  { title: 'Admisiones', description: 'Da el primer paso hacia tu formación.', image: programImage('seguridad-ocupacional'), to: '/admisiones' },
+  { title: 'Noticias y Eventos', description: 'Conoce la actualidad de nuestra comunidad.', image: programImage('procesos-administrativos'), to: '/noticias' },
+  { title: 'Comunidad EDUTECN', description: 'Explora los espacios y recursos para ti.', image: programImage('cuidado-mascotas-clinica-veterinaria'), to: '/comunidad' },
+  { title: 'Convenios Empresariales', description: 'Conoce nuestra relación con el sector productivo.', image: programImage('analisis-desarrollo-software'), to: '/institucion/convenios' },
 ];
 
 export function ImpactBand() {
@@ -44,7 +47,7 @@ export function ImpactBand() {
 
   return (
     <section className="impact-band" ref={bandRef}>
-      <img src={programs[5].homeImage} alt="" loading="lazy" />
+      <img src={programImage('procesos-administrativos')} alt="" loading="lazy" />
       <span className="impact-word" aria-hidden="true">GRADÚATE</span>
       <svg className="impact-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
         <g fill="none" stroke="#fff" strokeWidth="2">

@@ -4,7 +4,6 @@ import { englishLevels } from '../data/idiomas';
 import NotFound from './NotFound';
 
 const card = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm';
-const pending = 'Información oficial pendiente de confirmación por EDUTECN.';
 
 export function EnglishCourses() {
   return (
@@ -12,8 +11,9 @@ export function EnglishCourses() {
       <PageBanner title="Cursos de Inglés" description="Explora los niveles de inglés del Centro de Idiomas." />
       <section className="mx-auto max-w-6xl px-6 py-16">
         <p className="text-secondary/70">
-          Conoce una base orientativa de los niveles A1 a C1. La oferta y las condiciones están pendientes de confirmación institucional.
+          Programa de formación en inglés con acompañamiento docente, herramientas digitales, actividades prácticas y aprendizaje autónomo.
         </p>
+        <p className="mt-3 font-semibold text-secondary">Intensidad: 695 horas · Cuatro niveles de aprendizaje.</p>
         <div className="program-grid">
           {englishLevels.map((level) => (
             <article key={level.slug} className="program-card">
@@ -43,11 +43,11 @@ export function EnglishLevel() {
 
   const fields = [
     { title: 'Competencias desarrolladas', text: level.skills },
-    { title: 'Habilidades comunicativas', text: 'Comprensión y expresión oral y escrita; contenidos específicos pendientes de confirmación.' },
-    { title: 'Intensidad horaria', text: pending },
-    { title: 'Modalidad', text: pending },
-    { title: 'Duración', text: pending },
-    { title: 'Público objetivo', text: pending },
+    { title: 'Habilidades comunicativas', text: 'Comprensión, conversación, lectura y escritura orientadas a contextos cotidianos, académicos y laborales.' },
+    { title: 'Intensidad horaria', text: 'El programa completo A1–B2 tiene una intensidad de 695 horas. Las horas específicas de este nivel requieren confirmación académica.' },
+    { title: 'Modalidad', text: 'Clases virtuales en vivo por Zoom y seguimiento en Q10.' },
+    { title: 'Duración', text: 'La organización por periodos se valida con el área académica.' },
+    { title: 'Público objetivo', text: 'Estudiantes que buscan fortalecer sus oportunidades académicas, personales y laborales.' },
   ];
 
   return (
@@ -59,7 +59,6 @@ export function EnglishLevel() {
           <div>
             <h2 className="text-2xl font-bold text-secondary">Descripción del nivel</h2>
             <p className="mt-4 text-secondary/80">{level.description} {level.skills}</p>
-            <p className="mt-3 text-sm text-secondary/70">Descripción orientativa; el contenido y la oferta están pendientes de validación institucional.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
               <Link to="/contacto" className="button-outline">Contactar</Link>
@@ -87,12 +86,12 @@ export function Toefl() {
   const sections = [
     { title: '¿Qué es TOEFL?', text: 'TOEFL es una familia de exámenes de inglés desarrollados por ETS para evaluar habilidades de comunicación en el idioma.' },
     { title: 'Beneficios de certificarse', text: 'Un resultado TOEFL puede servir como evidencia de dominio del inglés en procesos académicos o profesionales, según los requisitos de cada entidad.' },
-    { title: 'Preparación para el examen', text: 'La información sobre preparación, contenidos y disponibilidad en EDUTECN está pendiente de confirmación.' },
-    { title: 'Información general', text: 'Consulta con EDUTECN la disponibilidad, fechas, costos y condiciones. La oferta de preparación o aplicación del examen aún no está confirmada.' },
+    { title: 'Preparación para el examen', text: 'EDUTECN incorpora una ruta de preparación y evaluación orientada al examen TOEFL para fortalecer las competencias lingüísticas.' },
+    { title: 'Información general', text: 'La disponibilidad de fechas, costos y modalidades debe confirmarse con el área académica antes de realizar la inscripción.' },
   ];
   const questions = [
     { question: '¿Qué examen TOEFL necesito?', answer: 'Depende de los requisitos de la institución o del proceso al que deseas aplicar.' },
-    { question: '¿Cuándo y dónde puedo presentarlo?', answer: 'Las fechas y los lugares deben consultarse en los canales oficiales de ETS. La participación de EDUTECN está pendiente de confirmación.' },
+    { question: '¿Cuándo y dónde puedo presentarlo?', answer: 'Las fechas, sedes y modalidades deben consultarse directamente con EDUTECN y con el canal oficial correspondiente.' },
   ];
 
   return (
