@@ -96,6 +96,21 @@ export function ProgramPage() {
             <p className="mt-2 text-sm leading-relaxed text-secondary/70">{program.profile}</p>
           </div>
         )}
+        {program.competencies?.length && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Competencias desarrolladas</h2>
+            <ul className="mt-3 space-y-2 text-sm text-secondary/70">
+              {program.competencies.map((competency) => <li key={competency} className="list-disc pl-4">{competency}</li>)}
+            </ul>
+          </div>
+        )}
+        {(program.requirements || program.certificate) && (
+          <div className={`${card} mt-5`}>
+            <h2 className="font-semibold text-secondary">Requisitos y certificación</h2>
+            {program.requirements && <p className="mt-2 text-sm text-secondary/70"><strong>Documentos:</strong> {program.requirements}</p>}
+            {program.certificate && <p className="mt-2 text-sm text-secondary/70"><strong>Certificado:</strong> {program.certificate}</p>}
+          </div>
+        )}
         {program.occupations?.length && (
           <div className={`${card} mt-5`}>
             <h2 className="font-semibold text-secondary">Campo laboral y ocupaciones relacionadas</h2>

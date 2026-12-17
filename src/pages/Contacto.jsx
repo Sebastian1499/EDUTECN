@@ -64,6 +64,10 @@ export default function Contacto() {
               </div>
             </div>
           )}
+          <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
+            <h3 className="text-sm font-semibold text-secondary">Atención institucional</h3>
+            <p className="mt-2 text-sm text-secondary/70">Alexandra Contreras atiende las consultas del portal en el horario indicado por la institución.</p>
+          </div>
         </div>
       </section>
     </>

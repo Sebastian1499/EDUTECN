@@ -44,7 +44,7 @@ export function EnglishLevel() {
   const fields = [
     { title: 'Competencias desarrolladas', text: level.skills },
     { title: 'Habilidades comunicativas', text: 'Comprensión, conversación, lectura y escritura orientadas a contextos cotidianos, académicos y laborales.' },
-    { title: 'Intensidad horaria', text: '695 horas de formación integral en inglés.' },
+    { title: 'Intensidad horaria', text: 'El programa completo A1–B2 tiene una intensidad de 695 horas. Las horas específicas de este nivel requieren confirmación académica.' },
     { title: 'Modalidad', text: 'Clases virtuales en vivo por Zoom y seguimiento en Q10.' },
     { title: 'Duración', text: 'La organización por periodos se valida con el área académica.' },
     { title: 'Público objetivo', text: 'Estudiantes que buscan fortalecer sus oportunidades académicas, personales y laborales.' },

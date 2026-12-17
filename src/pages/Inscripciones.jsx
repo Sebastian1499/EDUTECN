@@ -31,6 +31,7 @@ export default function Inscripciones() {
           Proceso de inscripción
         </h2>
         <p className="mt-4 text-center text-sm text-secondary/70">Proceso oficial de admisiones de EDUTECN.</p>
+        <p className="mt-3 text-center text-sm font-semibold text-primary">Inicio de clases previsto: 4 de febrero de 2027.</p>
         <ol className="mt-10 space-y-6">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-4 rounded-2xl border border-gray-100 p-6 shadow-sm">

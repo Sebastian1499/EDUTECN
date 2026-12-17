@@ -110,6 +110,13 @@ export const programs = [
     ],
     profile: 'El egresado puede apoyar el área de gestión del talento humano y las actividades de prevención, seguridad y salud en el trabajo.',
     occupations: ['Profesionales de la salud y la higiene laboral y ambiental', 'Inspectores de sanidad, seguridad y salud ocupacional', 'Técnicos en prevención, gestión y control ambiental', 'Asistentes en saneamiento ambiental'],
+    competencies: [
+      'Identifica y evalúa riesgos laborales y apoya el control de factores de riesgo.',
+      'Participa en acciones preventivas, programas de seguridad y protocolos de emergencia.',
+      'Aplica principios de responsabilidad, trabajo en equipo y prevención en el entorno laboral.',
+    ],
+    requirements: 'Documento de identidad, certificado de grado noveno y constancia de afiliación a la EPS.',
+    certificate: 'El nombre exacto del certificado otorgado está pendiente de validar en el acto administrativo aplicable.',
   },
   {
     slug: 'analisis-desarrollo-software',
@@ -133,6 +140,14 @@ export const programs = [
     ],
     profile: 'El egresado analiza requerimientos, diseña, desarrolla, implementa y mantiene soluciones de software con pensamiento analítico y responsabilidad profesional.',
     occupations: ['Auxiliar de desarrollo de software', 'Auxiliar de análisis de sistemas', 'Asistente de desarrollo web y multimedia', 'Auxiliar de pruebas de software', 'Auxiliar de bases de datos', 'Asistente de soporte a usuarios de tecnologías de la información'],
+    competencies: [
+      'Reconoce y utiliza entornos de programación y control de versiones.',
+      'Codifica aplicaciones con Python, Java, HTML, CSS y JavaScript.',
+      'Ejecuta pruebas, depura aplicaciones e implementa bases de datos relacionales en SQL.',
+      'Documenta procesos de codificación y aplica principios de ética, trabajo en equipo y aprendizaje continuo.',
+    ],
+    requirements: 'Documento de identidad, certificado de grado noveno y constancia de afiliación a la EPS.',
+    certificate: 'El nombre exacto del certificado otorgado está pendiente de validar en el acto administrativo aplicable.',
   },
   {
     slug: 'cuidado-mascotas-clinica-veterinaria',
@@ -155,6 +170,14 @@ export const programs = [
     ],
     profile: 'El egresado brinda apoyo integral al cuidado y bienestar de las mascotas y participa en la atención básica, bioseguridad y gestión de una clínica veterinaria.',
     occupations: ['Auxiliar de clínica veterinaria', 'Asistente de consultorio veterinario', 'Auxiliar de cuidado de mascotas', 'Auxiliar de estética y peluquería canina y felina', 'Cuidador en guarderías y hoteles para mascotas', 'Auxiliar de tiendas especializadas en mascotas'],
+    competencies: [
+      'Apoya procedimientos básicos de atención animal bajo supervisión profesional.',
+      'Aplica bioseguridad, manejo humanizado, limpieza y prevención de enfermedades.',
+      'Administra historias clínicas, citas, inventarios y orientación responsable a tutores.',
+      'Actúa con sensibilidad, responsabilidad, trabajo en equipo y ética profesional.',
+    ],
+    requirements: 'Documento de identidad, certificado de grado noveno y constancia de afiliación a la EPS.',
+    certificate: 'El nombre exacto del certificado otorgado está pendiente de validar en el acto administrativo aplicable.',
   },
   {
     slug: 'procesos-administrativos',
@@ -177,6 +200,14 @@ export const programs = [
     ],
     profile: 'El egresado apoya la gestión documental, la atención al cliente, los procesos contables básicos y el manejo de herramientas ofimáticas en organizaciones públicas y privadas.',
     occupations: ['Auxiliar administrativo', 'Auxiliar de oficina', 'Auxiliar de archivo y gestión documental', 'Recepcionista', 'Auxiliar de servicio al cliente', 'Auxiliar contable', 'Auxiliar de talento humano', 'Auxiliar de logística e inventarios'],
+    competencies: [
+      'Organiza, registra, clasifica y controla información administrativa.',
+      'Gestiona correspondencia, archivos, atención al cliente y herramientas ofimáticas.',
+      'Apoya procesos contables básicos, nómina, inventarios y bases de datos.',
+      'Actúa con responsabilidad, orientación al servicio, ética y trabajo en equipo.',
+    ],
+    requirements: 'Documento de identidad, certificado de grado noveno y constancia de afiliación a la EPS.',
+    certificate: 'El nombre exacto del certificado otorgado está pendiente de validar en el acto administrativo aplicable.',
   },
 ];
 

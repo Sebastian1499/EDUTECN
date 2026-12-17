@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { institutionPages } from '../data/portal';
 
 const values = [
-  { title: 'Respeto', description: 'Valoramos la dignidad de cada miembro de la comunidad.' },
-  { title: 'Responsabilidad', description: 'Formamos personas comprometidas con sus deberes.' },
-  { title: 'Honestidad', description: 'Actuamos con transparencia, integridad y coherencia.' },
-  { title: 'Compromiso', description: 'Dedicamos esfuerzo y disciplina al logro de las metas individuales y colectivas.' },
-  { title: 'Solidaridad', description: 'Promovemos el trabajo en equipo y el apoyo mutuo.' },
+  { title: 'Responsabilidad', description: 'Asumimos con compromiso las obligaciones personales, académicas y laborales.' },
+  { title: 'Respeto', description: 'Reconocemos la dignidad, la diversidad y el trabajo de cada persona.' },
+  { title: 'Honestidad', description: 'Actuamos con transparencia, integridad y coherencia en todas nuestras actividades.' },
+  { title: 'Compromiso', description: 'Participamos con esfuerzo y disciplina en el logro de metas individuales y colectivas.' },
+  { title: 'Solidaridad', description: 'Colaboramos y apoyamos el bienestar de los demás con empatía y trabajo en equipo.' },
 ];
 
 export default function Institucion() {
