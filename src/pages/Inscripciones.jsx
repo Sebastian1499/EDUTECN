@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo';
+import PageBanner from '../components/PageBanner';
 
 const steps = [
   { title: 'Realiza la preinscripción', description: 'Completa el proceso oficial en la plataforma Q10.' },
@@ -12,30 +12,19 @@ const steps = [
 export default function Inscripciones() {
   return (
     <>
-      <Seo
-        title="Inscripciones"
-        description="Conoce el proceso de inscripción a los programas técnicos laborales de EDUTECN."
-      />
-
-      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold sm:text-4xl">Inscripciones</h1>
-          <p className="mt-4 text-white/85">
-            Te acompañamos en cada paso para que inicies tu formación técnica con nosotros.
-          </p>
-        </div>
-      </section>
+      <PageBanner title="Inscripciones" description="Te acompañamos en cada paso para que inicies tu formación técnica con nosotros." eyebrow="Tu próximo paso empieza aquí" />
 
       <section id="admisiones" className="mx-auto max-w-4xl px-6 py-16">
-        <h2 className="text-center text-2xl font-bold text-secondary sm:text-3xl">
-          Proceso de inscripción
-        </h2>
-        <p className="mt-4 text-center text-sm text-secondary/70">Proceso oficial de admisiones de EDUTECN.</p>
-        <p className="mt-3 text-center text-sm font-semibold text-primary">Inicio de clases previsto: 4 de febrero de 2027.</p>
-        <ol className="mt-10 space-y-6">
+        <div className="page-section-heading text-center">
+          <p className="page-kicker">Admisiones EDUTECN</p>
+          <h2 className="mt-2 font-serif text-3xl font-bold text-secondary sm:text-4xl">Proceso de inscripción</h2>
+          <p className="mt-4 text-sm text-secondary/70">Proceso oficial de admisiones de EDUTECN.</p>
+          <p className="mt-3 text-sm font-semibold text-primary">Inicio de clases previsto: 4 de febrero de 2027.</p>
+        </div>
+        <ol className="admission-timeline mt-10">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4 rounded-2xl border border-gray-100 p-6 shadow-sm">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+            <li key={step.title} className="admission-step portal-card">
+              <span className="admission-step__number">
                 {index + 1}
               </span>
               <div>
@@ -45,7 +34,7 @@ export default function Inscripciones() {
             </li>
           ))}
         </ol>
-        <div className="mt-8 rounded-2xl border border-gray-100 bg-gray-50 p-6 text-left">
+        <div className="portal-card portal-card--highlight mt-8 p-6 text-left sm:p-8">
           <h3 className="font-semibold text-secondary">Documentos para la inscripción</h3>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-secondary/70">
             <li>Fotocopia del documento de identidad.</li>
@@ -64,16 +53,14 @@ export default function Inscripciones() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 pb-16 text-center">
-        <h2 className="text-2xl font-bold text-secondary sm:text-3xl">
+        <p className="page-kicker">¿Necesitas orientación?</p>
+        <h2 className="mt-2 font-serif text-3xl font-bold text-secondary sm:text-4xl">
           ¿Tienes preguntas sobre el proceso?
         </h2>
         <p className="mt-3 text-secondary/70">
           Nuestro equipo de admisiones está listo para ayudarte.
         </p>
-        <Link
-          to="/contacto"
-          className="mt-6 inline-block rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
-        >
+        <Link to="/contacto" className="button-primary mt-6">
           Escríbenos
         </Link>
       </section>

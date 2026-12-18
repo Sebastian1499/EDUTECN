@@ -9,7 +9,7 @@ export default function FloatingContact() {
     <Link
       to="/contacto"
       aria-label="Contáctanos"
-      className="group fixed bottom-5 right-5 z-50 flex items-center rounded-full bg-gradient-to-r from-primary to-teal p-4 text-white shadow-xl shadow-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:bottom-8 sm:right-8"
+      className="floating-contact group fixed bottom-5 right-5 z-50 flex items-center rounded-full bg-gradient-to-r from-primary to-teal p-4 text-white shadow-xl shadow-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40 sm:bottom-8 sm:right-8"
     >
       <span
         aria-hidden="true"
