@@ -4,18 +4,18 @@ import NotFound from './NotFound';
 import { programs } from '../data/siteData';
 import { publications } from '../data/portal';
 
-const card = 'portal-card p-6 sm:p-8';
+const card = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm';
+const programCard = 'program-detail-card p-6 sm:p-8';
 
 export function SectionIndex({ title, description, pages, base }) {
   return (
     <>
-      <PageBanner title={title} description={description} eyebrow="Explora EDUTECN" />
-      <section className="page-section mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
-        {pages.map((page, index) => (
-          <Link className={`${card} portal-card--interactive flex min-h-44 flex-col justify-between`} key={page.slug} to={page.to || `${base}/${page.slug}`}>
-            <span className="portal-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <h2 className="mt-8 font-serif text-2xl font-bold text-secondary">{page.title}</h2>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Conocer más <span className="portal-card-arrow" aria-hidden="true">→</span></span>
+      <PageBanner title={title} description={description} />
+      <section className="mx-auto grid max-w-6xl gap-5 px-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
+        {pages.map((page) => (
+          <Link className={`${card} transition-all hover:-translate-y-1 hover:shadow-lg`} key={page.slug} to={page.to || `${base}/${page.slug}`}>
+            <h2 className="text-lg font-semibold text-secondary">{page.title}</h2>
+            <span className="mt-3 inline-block text-sm font-medium text-primary">Conocer más →</span>
           </Link>
         ))}
       </section>
@@ -29,26 +29,20 @@ export function InformationPage({ pages }) {
   if (!page) return <NotFound />;
   return (
     <>
-      <PageBanner title={page.title} eyebrow="Conoce más de EDUTECN" />
+      <PageBanner title={page.title} />
       <section className="mx-auto max-w-4xl px-6 py-16">
-        <div className={`${card} portal-card--statement`}>
-          <p className="page-kicker">Información institucional</p>
-          {page.text && <p className="mt-4 text-lg leading-relaxed text-secondary/80">{page.text}</p>}
+        <div className={card}>
+          <h2 className="text-xl font-semibold text-secondary">{page.title}</h2>
+          {page.text && <p className="mt-4 leading-relaxed text-secondary/80">{page.text}</p>}
           {!page.text && (
-            <div className="pending-information mt-5">
-              <span className="pending-information__mark" aria-hidden="true">i</span>
-              <div>
-                <h2 className="font-semibold text-secondary">Información en preparación</h2>
-                <p className="mt-1 text-sm leading-relaxed text-secondary/70">La información oficial de esta sección está pendiente de publicación. Para más detalles, contáctanos.</p>
-              </div>
-            </div>
+            <p className="mt-4 text-secondary/70">La información oficial de esta sección está pendiente de publicación. Para más detalles, contáctanos.</p>
           )}
           {page.externalUrl && (
             <a href={page.externalUrl} target="_blank" rel="noopener noreferrer" className="button-primary mt-6">
               Ir a {page.title}
             </a>
           )}
-          <Link to="/contacto" className="button-primary mt-7">Contactar a EDUTECN <span aria-hidden="true">→</span></Link>
+          <Link to="/contacto" className="mt-6 block font-semibold text-primary">Contactar a EDUTECN →</Link>
         </div>
       </section>
     </>
@@ -68,8 +62,8 @@ export function ProgramPage() {
   ].filter((field) => field.text);
   return (
     <>
-      <PageBanner title={program.title} description={program.description} eyebrow={`Programa técnico · ${program.category}`} />
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <PageBanner title={program.title} description={program.description} variant="program" eyebrow={program.category} />
+      <section className="program-page-content mx-auto max-w-6xl px-6 py-16">
         <div className="program-detail-intro grid items-center gap-8 md:grid-cols-2">
           <img
             src={program.image}
@@ -95,7 +89,7 @@ export function ProgramPage() {
           {fields.map((field) => <div key={field.title} className="program-meta-card"><h2>{field.title}</h2><p>{field.text}</p></div>)}
         </div>
         {program.specificObjectives?.length > 0 && (
-          <div className={`${card} portal-card--statement mt-10`}>
+          <div className={`${programCard} program-detail-panel mt-10`}>
             <p className="page-kicker">Lo que vas a lograr</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Objetivos específicos</h2>
             <ul className="mt-3 space-y-3 text-sm leading-relaxed text-secondary/70">
@@ -106,10 +100,10 @@ export function ProgramPage() {
         {program.curriculum && (
           <div className="program-curriculum-grid mt-10">
             {program.curriculum.map((semester) => (
-              <div key={semester.title} className={`${card} curriculum-card`}>
-                <span className="page-kicker">Plan de estudios</span>
+              <div key={semester.title} className={`${programCard} curriculum-card`}>
+                <p className="page-kicker">Plan de estudios</p>
                 <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">{semester.title}</h2>
-                {semester.period && <p className="mt-1 text-sm font-medium text-primary">{semester.period}</p>}
+                {semester.period && <p className="mt-1 text-sm font-semibold text-primary">{semester.period}</p>}
                 <div className="mt-4 overflow-x-auto">
                   <table className="curriculum-table w-full min-w-[22rem] text-left text-sm">
                     <thead>
@@ -133,14 +127,14 @@ export function ProgramPage() {
           </div>
         )}
         {program.profile && (
-          <div className={`${card} program-info-panel mt-5`}>
+          <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Proyección profesional</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Perfil del egresado</h2>
             <p className="mt-2 text-sm leading-relaxed text-secondary/70">{program.profile}</p>
           </div>
         )}
         {program.competencies?.length && (
-          <div className={`${card} program-info-panel mt-5`}>
+          <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Tu perfil</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Competencias desarrolladas</h2>
             <ul className="mt-3 space-y-2 text-sm text-secondary/70">
@@ -149,7 +143,7 @@ export function ProgramPage() {
           </div>
         )}
         {(program.requirements || program.certificate) && (
-          <div className={`${card} program-info-panel mt-5`}>
+          <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Antes de comenzar</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Requisitos y certificación</h2>
             {program.requirements && <p className="mt-2 text-sm text-secondary/70"><strong>Documentos:</strong> {program.requirements}</p>}
@@ -157,7 +151,7 @@ export function ProgramPage() {
           </div>
         )}
         {program.occupations?.length && (
-          <div className={`${card} program-info-panel mt-5`}>
+          <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Oportunidades</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Campo laboral y ocupaciones relacionadas</h2>
             <ul className="mt-3 grid gap-2 text-sm text-secondary/70 sm:grid-cols-2">
@@ -177,14 +171,14 @@ export function PublicationPage({ pages }) {
   const posts = publications.filter((post) => post.category === slug);
   return (
     <>
-      <PageBanner title={page.title} description="Actualidad de la comunidad EDUTECN." eyebrow="Noticias y comunidad" />
+      <PageBanner title={page.title} description="Actualidad de la comunidad EDUTECN." />
       <section className="mx-auto max-w-4xl px-6 py-16">
-        <div className={`${card} portal-card--statement`}>
+        <div className={card}>
           {posts.length ? posts.map((post) => (
-            <article key={post.id} className="publication-item">
-              <p className="page-kicker">{post.date}</p>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">{post.title}</h2>
-              <p className="mt-3 leading-relaxed text-secondary/75">{post.excerpt}</p>
+            <article key={post.id} className="mb-6">
+              <h2 className="text-xl font-semibold text-secondary">{post.title}</h2>
+              <p className="mt-2 text-sm text-secondary/70">{post.date}</p>
+              <p className="mt-2">{post.excerpt}</p>
             </article>
           )) : <p>Por ahora no hay publicaciones oficiales disponibles en esta sección.</p>}
           <Link to="/noticias" className="mt-4 inline-block font-semibold text-primary">Ver toda la actualidad →</Link>

@@ -1,16 +1,22 @@
 import { Link } from 'react-router-dom';
-import PageBanner from '../components/PageBanner';
+import Seo from '../components/Seo';
 
 export default function NotFound() {
   return (
     <>
-      <PageBanner title="Página no encontrada" description="No logramos encontrar este contenido. Puedes volver al inicio y seguir explorando EDUTECN." eyebrow="Error 404" />
-      <section className="mx-auto flex max-w-4xl justify-center px-6 py-16">
-        <div className="portal-card portal-card--highlight w-full max-w-2xl p-8 text-center sm:p-12">
-          <p className="font-serif text-7xl font-bold text-primary">404</p>
-          <h2 className="mt-2 text-xl font-semibold text-secondary">Este camino no está disponible</h2>
-          <Link to="/" className="button-primary mt-7">Volver al inicio <span aria-hidden="true">→</span></Link>
-        </div>
+      <Seo title="Página no encontrada" />
+      <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 text-center">
+        <p className="text-6xl font-extrabold text-primary">404</p>
+        <h1 className="mt-4 text-2xl font-bold text-secondary">Página no encontrada</h1>
+        <p className="mt-2 text-secondary/70">
+          La página que buscas no existe o fue movida.
+        </p>
+        <Link
+          to="/"
+          className="mt-6 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
+        >
+          Volver al inicio
+        </Link>
       </section>
     </>
   );

@@ -1,44 +1,50 @@
 import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
 import Icon from '../components/Icon';
-import PageBanner from '../components/PageBanner';
 import TrainingAreas from '../components/TrainingAreas';
 import { programs } from '../data/siteData';
 
 export default function Programas() {
   return (
     <>
-      <PageBanner title="Nuestros programas" description="Programas técnicos laborales con enfoque práctico y orientados al mundo laboral." eyebrow="Aprende haciendo" />
+      <Seo
+        title="Programas"
+        description="Conoce el catálogo de programas técnicos laborales de EDUTECN, orientados al mundo laboral."
+      />
+
+      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
+        <div className="mx-auto max-w-3xl px-6">
+          <h1 className="text-3xl font-bold sm:text-4xl">Nuestros programas</h1>
+          <p className="mt-4 text-white/85">
+            Programas técnicos laborales con enfoque práctico y orientados al mundo laboral.
+          </p>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="page-section-heading">
-          <p className="page-kicker">Encuentra tu camino</p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-secondary sm:text-4xl">Formación para avanzar</h2>
-          <p className="mt-3 max-w-2xl text-secondary/70">Explora nuestra oferta y elige el programa que conecta con tus metas.</p>
-        </div>
-        <div className="page-program-grid mt-9">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {programs.map((program) => (
-            <article key={program.title} className="page-program-card">
-              <Link to={`/programas/${program.slug}`} className="page-program-card__image" aria-label={`Conocer ${program.title}`}>
-                <img src={program.image} alt="" loading="lazy" />
-                <span className="page-program-card__tag">{program.category}</span>
+            <div
+              key={program.title}
+              className="rounded-2xl border border-gray-100 p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+            >
+              <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${program.color}`}>
+                <Icon name={program.icon} className="h-6 w-6" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-secondary">{program.title}</h3>
+              <p className="mt-2 text-sm text-secondary/70">{program.description}</p>
+              <Link to={`/programas/${program.slug}`} className="mt-4 inline-block text-sm font-semibold text-primary">
+                Ver programa →
               </Link>
-              <div className="page-program-card__body">
-                <span className={`page-program-card__icon ${program.color}`}>
-                  <Icon name={program.icon} className="h-5 w-5" />
-                </span>
-                <h3>{program.title}</h3>
-                <p>{program.description}</p>
-                <div className="page-program-card__footer">
-                  <span>{program.duration}</span>
-                  <Link to={`/programas/${program.slug}`}>Conocer más <span aria-hidden="true">→</span></Link>
-                </div>
-              </div>
-            </article>
+            </div>
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <Link to="/inscripciones" className="button-primary">
+          <Link
+            to="/inscripciones"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
+          >
             Inicia tu inscripción
             <Icon name="arrow-right" className="h-4 w-4" />
           </Link>

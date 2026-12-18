@@ -24,24 +24,24 @@ export default function Breadcrumbs() {
   const showParent = parent && parent.to !== lookupPath;
 
   return (
-    <nav aria-label="Migas de pan" className="page-breadcrumbs">
+    <nav aria-label="Migas de pan" className="bg-white">
       <ol className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-6 py-4 text-sm">
-        <li><Link to="/">Inicio</Link></li>
+        <li><Link className="text-primary hover:underline" to="/">Inicio</Link></li>
         {showParent && (
           <li className="flex items-center gap-2">
-            <span className="page-breadcrumbs__separator" aria-hidden="true">/</span>
-            <Link to={parent.to}>{parent.label}</Link>
+            <span aria-hidden="true">/</span>
+            <Link className="text-primary hover:underline" to={parent.to}>{parent.label}</Link>
           </li>
         )}
         {level && (
           <li className="flex items-center gap-2">
-            <span className="page-breadcrumbs__separator" aria-hidden="true">/</span>
-            <Link to="/centro-idiomas/cursos-ingles">Cursos de Inglés</Link>
+            <span aria-hidden="true">/</span>
+            <Link className="text-primary hover:underline" to="/centro-idiomas/cursos-ingles">Cursos de Inglés</Link>
           </li>
         )}
         <li className="flex items-center gap-2">
-          <span className="page-breadcrumbs__separator" aria-hidden="true">/</span>
-          <span aria-current="page">{current}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-secondary">{current}</span>
         </li>
       </ol>
     </nav>
