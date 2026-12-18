@@ -86,14 +86,38 @@ export function ProgramPage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {fields.map((field) => <div key={field.title} className={card}><h2 className="font-semibold text-secondary">{field.title}</h2><p className="mt-2 text-sm text-secondary/70">{field.text}</p></div>)}
         </div>
+        {program.specificObjectives?.length > 0 && (
+          <div className={`${card} mt-10`}>
+            <h2 className="font-semibold text-secondary">Objetivos específicos</h2>
+            <ul className="mt-3 space-y-3 text-sm leading-relaxed text-secondary/70">
+              {program.specificObjectives.map((objective) => <li key={objective} className="list-disc pl-4">{objective}</li>)}
+            </ul>
+          </div>
+        )}
         {program.curriculum && (
           <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {program.curriculum.map((subjects, index) => (
-              <div key={index} className={card}>
-                <h2 className="font-semibold text-secondary">{index === 0 ? 'Primer semestre' : 'Segundo semestre'}</h2>
-                <ul className="mt-3 space-y-2 text-sm text-secondary/70">
-                  {subjects.map((subject) => <li key={subject} className="border-b border-gray-100 pb-2 last:border-0">{subject}</li>)}
-                </ul>
+            {program.curriculum.map((semester) => (
+              <div key={semester.title} className={card}>
+                <h2 className="font-semibold text-secondary">{semester.title}</h2>
+                {semester.period && <p className="mt-1 text-sm text-secondary/70">{semester.period}</p>}
+                <div className="-mx-2 mt-3 overflow-x-auto sm:mx-0">
+                  <table className="w-full min-w-[22rem] text-left text-sm">
+                    <thead className="border-b border-gray-200 text-secondary">
+                      <tr>
+                        <th scope="col" className="px-2 py-2 font-semibold">Asignatura</th>
+                        <th scope="col" className="w-24 px-2 py-2 text-right font-semibold">Créditos</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-secondary/70">
+                      {semester.subjects.map((subject) => (
+                        <tr key={subject.name} className="border-b border-gray-100 last:border-0">
+                          <td className="px-2 py-2">{subject.name}</td>
+                          <td className="px-2 py-2 text-right">{subject.credits}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             ))}
           </div>
