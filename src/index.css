@@ -352,3 +352,64 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1E5EFF; outline-offs
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal-ready { opacity: 1; transform: none; }
 }
+
+.page-hero {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  width: min(1440px, calc(100% - 40px)); min-height: 300px; margin: 14px auto 0;
+  overflow: hidden; border: 1px solid rgb(255 255 255 / 14%); border-radius: 28px;
+  color: #fff; background: radial-gradient(ellipse at 82% 18%, rgb(30 94 255 / 32%), transparent 42%),
+  radial-gradient(ellipse at 4% 100%, rgb(198 40 40 / 18%), transparent 38%),
+  linear-gradient(130deg, #061B3E 0%, #0B2E6B 57%, #102F69 100%);
+  box-shadow: 0 24px 58px rgb(11 46 107 / 18%);
+}
+.page-hero::before {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(120deg, transparent 49.8%, rgb(255 255 255 / 3%) 50%, transparent 50.2%),
+    radial-gradient(circle at 84% 82%, rgb(175 201 255 / 12%), transparent 28%);
+  background-size: 52px 52px, auto; content: ""; pointer-events: none;
+}
+.page-hero::after {
+  position: absolute; right: 2%; bottom: -19%; z-index: -1; color: rgb(255 255 255 / 4%);
+  content: "EDUTECN"; font-family: Georgia, serif; font-size: clamp(6rem, 15vw, 13rem);
+  font-weight: 800; letter-spacing: -.08em; line-height: 1; pointer-events: none; white-space: nowrap;
+}
+.page-hero__inner { width: min(100%, 1280px); margin: 0 auto; padding: 54px clamp(24px, 6vw, 82px); }
+.page-hero__copy { position: relative; z-index: 1; max-width: 880px; }
+.page-hero__eyebrow { display: flex; align-items: center; gap: 10px; color: #AFC9FF; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.page-hero__eyebrow span { width: 8px; height: 8px; border-radius: 50%; background: #D62828; box-shadow: 0 0 14px rgb(214 40 40 / 70%); }
+.page-hero h1 { margin-top: 16px; color: #fff; font-family: Georgia, serif; font-size: clamp(2.35rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.page-hero__accent { display: block; width: 58px; height: 4px; margin-top: 22px; border-radius: 4px; background: #D62828; }
+.page-hero__description { max-width: 650px; margin-top: 18px; color: rgb(255 255 255 / 82%); font-size: clamp(.95rem, 1.5vw, 1.12rem); line-height: 1.65; }
+.page-kicker { color: #1E5EFF; font-size: .7rem; font-weight: 800; letter-spacing: .15em; line-height: 1.4; text-transform: uppercase; }
+
+.program-detail-intro { padding: 12px; border: 1px solid rgb(30 94 255 / 9%); border-radius: 26px; background: linear-gradient(135deg, #F5F7FA, #fff); }
+.program-detail-image { box-shadow: 0 18px 40px rgb(11 46 107 / 18%); }
+.program-detail-card { position: relative; overflow: hidden; border: 1px solid rgb(30 94 255 / 11%); border-radius: 22px; background: #fff; box-shadow: 0 12px 34px rgb(11 46 107 / 7%); }
+.program-detail-card::before { position: absolute; top: 0; left: 0; width: 56px; height: 3px; border-radius: 0 0 4px; background: linear-gradient(90deg, #C62828, #1E5EFF); content: ""; }
+.program-meta-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.program-meta-card { min-height: 118px; padding: 19px; border: 1px solid rgb(30 94 255 / 11%); border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgb(11 46 107 / 5%); }
+.program-meta-card h2 { color: #1E5EFF; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.program-meta-card p { margin-top: 9px; color: #0B2E6B; font-size: .85rem; font-weight: 650; line-height: 1.45; }
+.program-curriculum-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.curriculum-card { border-top: 3px solid #1E5EFF; }
+.curriculum-card:nth-child(even) { border-top-color: #C62828; }
+.curriculum-table { border-collapse: collapse; }
+.curriculum-table thead { color: #0B2E6B; background: #F5F7FA; }
+.curriculum-table th { padding: 11px 12px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.curriculum-table td { padding: 11px 12px; border-top: 1px solid rgb(11 46 107 / 8%); color: rgb(11 46 107 / 78%); line-height: 1.45; }
+.curriculum-table td:last-child { color: #1E5EFF; font-weight: 800; }
+.curriculum-table tbody tr:nth-child(even) { background: rgb(245 247 250 / 65%); }
+.program-detail-panel { background: linear-gradient(120deg, #fff, #F8FAFC); }
+
+@media (max-width: 900px) {
+  .program-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .page-hero { width: calc(100% - 24px); min-height: 250px; margin-top: 10px; border-radius: 22px; }
+  .page-hero__inner { padding: 42px 24px; }
+  .page-hero__eyebrow { font-size: .62rem; letter-spacing: .12em; }
+  .page-hero h1 { font-size: clamp(2.1rem, 10vw, 3.2rem); }
+  .page-hero::after { right: -5%; bottom: -6%; font-size: 5.5rem; }
+  .program-curriculum-grid { grid-template-columns: 1fr; }
+  .program-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
