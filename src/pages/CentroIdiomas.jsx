@@ -1,28 +1,85 @@
 import { Link, useParams } from 'react-router-dom';
-import PageBanner from '../components/PageBanner';
-import { englishLevels } from '../data/idiomas';
+import Seo from '../components/Seo';
+import { englishLevels, languageImage } from '../data/idiomas';
 import NotFound from './NotFound';
 
-const card = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm';
+function LanguageHero({ title, description, eyebrow = 'Centro de Idiomas' }) {
+  return (
+    <>
+      <Seo title={title} description={description} />
+      <section className="page-hero">
+        <div className="page-hero__inner">
+          <div className="page-hero__copy">
+            <p className="page-hero__eyebrow"><span aria-hidden="true" />{eyebrow}</p>
+            <h1>{title}</h1>
+            <span className="page-hero__accent" aria-hidden="true" />
+            <p className="page-hero__description">{description}</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function LanguageIndex() {
+  return (
+    <>
+      <LanguageHero title="Centro de Idiomas" description="Explora nuestros cursos de inglés e información sobre TOEFL." />
+      <section className="language-page" aria-labelledby="language-index-title">
+        <div className="language-intro">
+          <div>
+            <p className="language-kicker">Aprende inglés</p>
+            <h2 id="language-index-title">Explora el Centro de Idiomas</h2>
+            <p>Programa de formación en inglés con acompañamiento docente, herramientas digitales, actividades prácticas y aprendizaje autónomo.</p>
+          </div>
+          <div className="language-stat"><strong>695</strong><span>horas en el programa completo A1–B2</span></div>
+        </div>
+        <div className="language-options">
+          <article className="language-option language-option-image">
+            <img src={languageImage} alt="" loading="lazy" />
+            <div className="language-option-content">
+              <p className="language-kicker">A1 · A2 · B1 · B2</p>
+              <h3>Cursos de Inglés</h3>
+              <p>Explora los niveles de inglés del Centro de Idiomas.</p>
+              <Link to="/centro-idiomas/cursos-ingles">Conoce los cursos <span aria-hidden="true">→</span></Link>
+            </div>
+          </article>
+          <article className="language-option language-option-toefl">
+            <div className="language-option-content">
+              <p className="language-kicker">Información y preparación</p>
+              <h3>Certificaciones TOEFL</h3>
+              <p>Información general sobre TOEFL y la preparación para el examen.</p>
+              <Link to="/centro-idiomas/toefl">Conoce TOEFL <span aria-hidden="true">→</span></Link>
+            </div>
+          </article>
+        </div>
+      </section>
+    </>
+  );
+}
 
 export function EnglishCourses() {
   return (
     <>
-      <PageBanner title="Cursos de Inglés" description="Explora los niveles de inglés del Centro de Idiomas." />
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-secondary/70">
-          Programa de formación en inglés con acompañamiento docente, herramientas digitales, actividades prácticas y aprendizaje autónomo.
-        </p>
-        <p className="mt-3 font-semibold text-secondary">Intensidad: 695 horas · Cuatro niveles de aprendizaje.</p>
-        <div className="program-grid">
+      <LanguageHero title="Cursos de Inglés" description="Explora los niveles de inglés del Centro de Idiomas." />
+      <section className="language-page" aria-labelledby="english-courses-title">
+        <div className="language-intro">
+          <div>
+            <p className="language-kicker">Tu aprendizaje, paso a paso</p>
+            <h2 id="english-courses-title">Conoce nuestros niveles</h2>
+            <p>Programa de formación en inglés con acompañamiento docente, herramientas digitales, actividades prácticas y aprendizaje autónomo.</p>
+          </div>
+          <div className="language-stat"><strong>695</strong><span>horas · Cuatro niveles de aprendizaje</span></div>
+        </div>
+        <div className="language-level-grid">
           {englishLevels.map((level) => (
-            <article key={level.slug} className="program-card">
-              <div className="program-card-image">
+            <article key={level.slug} className="language-level-card">
+              <div className="language-level-image">
                 <img src={level.image} alt="" loading="lazy" />
-                <span className="program-category">Cursos de inglés</span>
+                <span>Nivel {level.name}</span>
               </div>
-              <div className="program-card-content">
-                <h2 className="font-serif text-2xl font-bold text-secondary">Nivel {level.name}</h2>
+              <div className="language-level-content">
+                <h3>Inglés · {level.name}</h3>
                 <p>{level.description}</p>
                 <Link to={`/centro-idiomas/cursos-ingles/${level.slug}`}>
                   Conoce el nivel {level.name} <span aria-hidden="true">→</span>
@@ -52,31 +109,40 @@ export function EnglishLevel() {
 
   return (
     <>
-      <PageBanner title={`Inglés · Nivel ${level.name}`} description={level.description} />
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <img className="aspect-video w-full rounded-2xl object-cover" src={level.image} alt="" />
+      <LanguageHero title={`Inglés · Nivel ${level.name}`} description={level.description} />
+      <section className="language-page">
+        <Link className="language-back" to="/centro-idiomas/cursos-ingles">← Todos los niveles</Link>
+        <div className="language-detail-intro">
+          <img src={level.image} alt="" />
           <div>
-            <h2 className="text-2xl font-bold text-secondary">Descripción del nivel</h2>
-            <p className="mt-4 text-secondary/80">{level.description} {level.skills}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <p className="language-kicker">Nivel {level.name}</p>
+            <h2>Descripción del nivel</h2>
+            <p>{level.description} {level.skills}</p>
+            <div className="language-actions">
               <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
               <Link to="/contacto" className="button-outline">Contactar</Link>
             </div>
           </div>
         </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="language-section-heading">
+          <p className="language-kicker">Información del curso</p>
+          <h2>Conoce este nivel</h2>
+        </div>
+        <div className="language-info-grid">
           {fields.map((field) => (
-            <div key={field.title} className={card}>
-              <h2 className="font-semibold text-secondary">{field.title}</h2>
-              <p className="mt-2 text-sm text-secondary/70">{field.text}</p>
-            </div>
+            <section key={field.title} className="language-info-card">
+              <h3>{field.title}</h3>
+              <p>{field.text}</p>
+            </section>
           ))}
         </div>
-        <div className={`${card} mt-5`}>
-          <h2 className="font-semibold text-secondary">Proceso de inscripción</h2>
-          <p className="mt-2 text-sm text-secondary/70">Consulta el proceso general de inscripción y confirma con EDUTECN las condiciones para este nivel.</p>
-        </div>
+        <section className="language-callout">
+          <div>
+            <h2>Proceso de inscripción</h2>
+            <p>Consulta el proceso general de inscripción y confirma con EDUTECN las condiciones para este nivel.</p>
+          </div>
+          <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
+        </section>
       </section>
     </>
   );
@@ -96,31 +162,41 @@ export function Toefl() {
 
   return (
     <>
-      <PageBanner title="Certificaciones TOEFL" description="Información general sobre TOEFL y la preparación para el examen." />
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-5 md:grid-cols-2">
+      <LanguageHero title="Certificaciones TOEFL" description="Información general sobre TOEFL y la preparación para el examen." />
+      <section className="language-page">
+        <Link className="language-back" to="/centro-idiomas">← Centro de Idiomas</Link>
+        <div className="language-section-heading language-first-heading">
+          <p className="language-kicker">Información general</p>
+          <h2>Conoce TOEFL</h2>
+        </div>
+        <div className="language-info-grid language-toefl-grid">
           {sections.map((section) => (
-            <section key={section.title} className={card}>
-              <h2 className="text-xl font-semibold text-secondary">{section.title}</h2>
-              <p className="mt-3 leading-relaxed text-secondary/70">{section.text}</p>
+            <section key={section.title} className="language-info-card">
+              <h3>{section.title}</h3>
+              <p>{section.text}</p>
             </section>
           ))}
         </div>
-        <section className={`${card} mt-5`}>
-          <h2 className="text-xl font-semibold text-secondary">Preguntas frecuentes</h2>
-          <div className="mt-5 space-y-5">
+        <section className="language-faq">
+          <div className="language-section-heading">
+            <p className="language-kicker">Resuelve tus inquietudes</p>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div className="language-faq-list">
             {questions.map((item) => (
               <div key={item.question}>
-                <h3 className="font-semibold text-secondary">{item.question}</h3>
-                <p className="mt-1 text-sm text-secondary/70">{item.answer}</p>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
               </div>
             ))}
           </div>
         </section>
-        <section className={`${card} mt-5`}>
-          <h2 className="text-xl font-semibold text-secondary">Contacto</h2>
-          <p className="mt-3 text-secondary/70">Comunícate con EDUTECN para consultar la información disponible.</p>
-          <Link to="/contacto" className="button-primary mt-5">Contactar</Link>
+        <section className="language-callout">
+          <div>
+            <h2>Contacto</h2>
+            <p>Comunícate con EDUTECN para consultar la información disponible.</p>
+          </div>
+          <Link to="/contacto" className="button-primary">Contactar</Link>
         </section>
       </section>
     </>

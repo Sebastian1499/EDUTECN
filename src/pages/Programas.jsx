@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import Icon from '../components/Icon';
+import PetIllustration from '../components/PetIllustration';
 import TrainingAreas from '../components/TrainingAreas';
 import { programs } from '../data/siteData';
 
@@ -12,39 +13,54 @@ export default function Programas() {
         description="Conoce el catálogo de programas técnicos laborales de EDUTECN, orientados al mundo laboral."
       />
 
-      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold sm:text-4xl">Nuestros programas</h1>
-          <p className="mt-4 text-white/85">
-            Programas técnicos laborales con enfoque práctico y orientados al mundo laboral.
-          </p>
+      <section className="page-hero">
+        <div className="page-hero__inner">
+          <div className="page-hero__copy">
+            <p className="page-hero__eyebrow"><span aria-hidden="true" />Formación técnica</p>
+            <h1>Nuestros programas</h1>
+            <span className="page-hero__accent" aria-hidden="true" />
+            <p className="page-hero__description">
+              Programas técnicos laborales con enfoque práctico y orientados al mundo laboral.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="program-catalog" aria-labelledby="program-catalog-title">
+        <div className="program-catalog-heading">
+          <p className="page-kicker">Tu futuro comienza aquí</p>
+          <h2 id="program-catalog-title">Explora nuestra oferta académica</h2>
+        </div>
+        <div className="program-catalog-grid">
           {programs.map((program) => (
-            <div
-              key={program.title}
-              className="rounded-2xl border border-gray-100 p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
-            >
-              <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${program.color}`}>
-                <Icon name={program.icon} className="h-6 w-6" />
-              </span>
-              <h3 className="mt-4 text-lg font-semibold text-secondary">{program.title}</h3>
-              <p className="mt-2 text-sm text-secondary/70">{program.description}</p>
-              <Link to={`/programas/${program.slug}`} className="mt-4 inline-block text-sm font-semibold text-primary">
-                Ver programa →
-              </Link>
-            </div>
+            <article key={program.slug} className="program-catalog-card">
+              <div className="program-catalog-image">
+                {program.slug === 'cuidado-mascotas-clinica-veterinaria' ? (
+                  <div className="program-image-placeholder" aria-hidden="true">
+                    <PetIllustration className="h-16 w-16" />
+                  </div>
+                ) : (
+                  <img src={program.image} alt="" loading="lazy" />
+                )}
+                <span>{program.category}</span>
+              </div>
+              <div className="program-catalog-card-content">
+                <h3>{program.title}</h3>
+                <p>{program.description}</p>
+                <div className="program-catalog-meta">
+                  {program.duration && <span>{program.duration}</span>}
+                  {program.modality && <span>{program.modality}</span>}
+                </div>
+                <Link to={`/programas/${program.slug}`} aria-label={`Ver programa ${program.title}`}>
+                  Ver programa <Icon name="arrow-right" className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <Link
-            to="/inscripciones"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
-          >
+        <div className="program-catalog-action">
+          <Link to="/inscripciones" className="button-primary">
             Inicia tu inscripción
             <Icon name="arrow-right" className="h-4 w-4" />
           </Link>

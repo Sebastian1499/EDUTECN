@@ -1,41 +1,28 @@
-import Seo from '../components/Seo';
 import { blogPlaceholder } from '../data/siteData';
+import { NewsHero } from './Actualidad';
 
 const formatDate = (value) =>
-  new Date(value).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+  new Date(`${value}T00:00:00Z`).toLocaleDateString('es-CO', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
 
 export default function Blog() {
   return (
     <>
-      <Seo
+      <NewsHero
         title="Blog"
-        description="Mantente al día con las últimas noticias y eventos de EDUTECN."
+        description="Ejemplos de publicaciones pendientes de validación institucional."
       />
-
-      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold sm:text-4xl">Blog</h1>
-          <p className="mt-4 text-white/85">
-            Ejemplos de publicaciones pendientes de validación institucional.
-          </p>
+      <section className="news-page" aria-labelledby="blog-examples-title">
+        <div className="news-heading">
+          <p className="news-kicker">Pendiente de validación</p>
+          <h2 id="blog-examples-title">Ejemplos de publicaciones</h2>
+          <p>Estos ejemplos están pendientes de validación institucional y no son publicaciones oficiales.</p>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="news-post-grid">
           {blogPlaceholder.map((post) => (
-            <article
-              key={post.id}
-              className="flex flex-col rounded-2xl border border-gray-100 shadow-sm"
-            >
-              <div className="aspect-video rounded-t-2xl bg-gradient-to-br from-primary/20 to-teal/20" />
-              <div className="flex flex-1 flex-col p-6">
-                <span className="text-xs font-medium uppercase tracking-wide text-primary">
-                  {formatDate(post.date)}
-                </span>
-                <h2 className="mt-2 text-lg font-semibold text-secondary">{post.title}</h2>
-                <p className="mt-2 flex-1 text-sm text-secondary/70">{post.excerpt}</p>
-              </div>
+            <article key={post.id} className="news-post">
+              <p className="news-post-label">Ejemplo · {formatDate(post.date)}</p>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
             </article>
           ))}
         </div>

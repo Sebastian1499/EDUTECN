@@ -18,53 +18,75 @@ export default function Institucion() {
         description="Conoce la historia, misión, visión y valores de EDUTECN."
       />
 
-      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold sm:text-4xl">Nuestra Institución</h1>
-          <p className="mt-4 text-white/85">
+      <section className="institution-overview-hero">
+        <div className="institution-overview-hero-inner">
+          <p className="institution-overview-hero-label">Educación para el trabajo y el desarrollo humano</p>
+          <h1>Nuestra Institución</h1>
+          <span className="institution-overview-accent" aria-hidden="true" />
+          <p className="institution-overview-hero-description">
             Educación técnica que enciende sueños e ilumina vidas, formando profesionales listos
             para el mundo laboral.
           </p>
+          <Link to="/institucion/quienes-somos" className="institution-overview-hero-link">
+            Conoce quiénes somos <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2">
-        <div className="rounded-2xl border border-gray-100 p-8 shadow-sm">
-          <h2 className="text-xl font-semibold text-secondary">Misión</h2>
-          <p className="mt-3 text-sm text-secondary/70">
-            Ofrecer programas de formación en educación para el trabajo y el desarrollo humano que fortalezcan las competencias laborales, técnicas y sociales de los estudiantes y les permitan integrarse de manera efectiva al sector productivo.
-          </p>
+      <section className="institution-overview-section" aria-labelledby="institution-purpose">
+        <div className="institution-overview-heading">
+          <p className="institution-overview-kicker">Nuestro propósito</p>
+          <h2 id="institution-purpose">Una formación con sentido</h2>
         </div>
-        <div className="rounded-2xl border border-gray-100 p-8 shadow-sm">
-          <h2 className="text-xl font-semibold text-secondary">Visión</h2>
-          <p className="mt-3 text-sm text-secondary/70">
-            Para el año 2030 ser una institución reconocida en Bogotá y especialmente en la localidad de Kennedy por la calidad de sus procesos formativos, su pertinencia con el sector productivo y su compromiso con la formación de talento humano competente, ético y emprendedor.
-          </p>
+        <div className="institution-overview-purpose-grid">
+          <article className="institution-overview-purpose-card">
+            <p className="institution-overview-card-label">Lo que nos mueve</p>
+            <h3>Misión</h3>
+            <p>
+              Ofrecer programas de formación en educación para el trabajo y el desarrollo humano que fortalezcan las competencias laborales, técnicas y sociales de los estudiantes y les permitan integrarse de manera efectiva al sector productivo.
+            </p>
+            <Link to="/institucion/mision">Conocer nuestra misión <span aria-hidden="true">→</span></Link>
+          </article>
+          <article className="institution-overview-purpose-card">
+            <p className="institution-overview-card-label">Hacia dónde vamos</p>
+            <h3>Visión</h3>
+            <p>
+              Para el año 2030 ser una institución reconocida en Bogotá y especialmente en la localidad de Kennedy por la calidad de sus procesos formativos, su pertinencia con el sector productivo y su compromiso con la formación de talento humano competente, ético y emprendedor.
+            </p>
+            <Link to="/institucion/vision">Conocer nuestra visión <span aria-hidden="true">→</span></Link>
+          </article>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-16">
-        <h2 className="text-2xl font-bold text-secondary">Conoce nuestra institución</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="institution-overview-section institution-overview-explore" aria-labelledby="institution-explore">
+        <div className="institution-overview-heading">
+          <p className="institution-overview-kicker">Descubre EDUTECN</p>
+          <h2 id="institution-explore">Conoce nuestra institución</h2>
+        </div>
+        <div className="institution-overview-links">
           {institutionPages.map((page) => (
-            <Link key={page.slug} to={`/institucion/${page.slug}`} className="rounded-2xl border border-gray-100 p-6 font-semibold text-secondary shadow-sm hover:text-primary">
-              {page.title} →
+            <Link key={page.slug} to={`/institucion/${page.slug}`} className="institution-overview-link-card">
+              <span className="institution-overview-link-label">Institución</span>
+              <span className="institution-overview-link-title">{page.title}</span>
+              <span className="institution-overview-link-arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="bg-gray-50 py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-center text-2xl font-bold text-secondary sm:text-3xl">
-            Nuestros valores
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {values.map((value) => (
-              <div key={value.title} className="rounded-2xl bg-white p-6 text-center shadow-sm">
-                <h3 className="font-semibold text-secondary">{value.title}</h3>
-                <p className="mt-2 text-sm text-secondary/70">{value.description}</p>
-              </div>
+      <section className="institution-overview-values" aria-labelledby="institution-values">
+        <div className="institution-overview-section">
+          <div className="institution-overview-heading">
+            <p className="institution-overview-kicker">Lo que nos guía</p>
+            <h2 id="institution-values">Nuestros valores</h2>
+          </div>
+          <div className="institution-overview-values-grid">
+            {values.map((value, index) => (
+              <article key={value.title} className="institution-overview-value">
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{value.title}</h3>
+                <p>{value.description}</p>
+              </article>
             ))}
           </div>
         </div>

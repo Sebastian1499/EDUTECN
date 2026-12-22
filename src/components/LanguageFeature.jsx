@@ -26,9 +26,15 @@ export default function LanguageFeature() {
           <p className="language-subtitle">Aprende Inglés</p>
           <ul className="language-levels">
             {levels.map((level) => (
-              <li key={level.code} className="language-level" style={{ '--tone': level.tone }}>
-                <strong>{level.code}</strong>
-                <span>{level.name}</span>
+              <li key={level.code}>
+                <Link
+                  to={`/centro-idiomas/cursos-ingles/${level.code.toLowerCase()}`}
+                  className="language-level"
+                  style={{ '--tone': level.tone }}
+                >
+                  <strong>{level.code}</strong>
+                  <span>{level.name}</span>
+                </Link>
               </li>
             ))}
           </ul>

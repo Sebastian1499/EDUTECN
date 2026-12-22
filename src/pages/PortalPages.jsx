@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
+import Seo from '../components/Seo';
+import PetIllustration from '../components/PetIllustration';
 import NotFound from './NotFound';
 import { programs } from '../data/siteData';
 import { publications } from '../data/portal';
@@ -49,6 +51,63 @@ export function InformationPage({ pages }) {
   );
 }
 
+export function InstitutionPage({ pages }) {
+  const { slug } = useParams();
+  const page = pages.find((item) => item.slug === slug);
+  if (!page) return <NotFound />;
+
+  return (
+    <>
+      <Seo title={page.title} description={`${page.title} de EDUTECN.`} />
+      <section className="institution-overview-hero institution-detail-hero">
+        <div className="institution-overview-hero-inner">
+          <p className="institution-overview-hero-label">Nuestra institución</p>
+          <h1>{page.title}</h1>
+          <span className="institution-overview-accent" aria-hidden="true" />
+          <Link to="/institucion" className="institution-detail-back">
+            <span aria-hidden="true">←</span> Volver a Institución
+          </Link>
+        </div>
+      </section>
+
+      <div className="institution-detail-layout">
+        <article className="institution-detail-content">
+          <p className="institution-overview-kicker">EDUTECN</p>
+          <h2>{page.title}</h2>
+          {page.text ? (
+            <p className="institution-detail-text">{page.text}</p>
+          ) : (
+            <p className="institution-detail-text">La información oficial de esta sección está pendiente de publicación. Para más detalles, contáctanos.</p>
+          )}
+          {page.externalUrl && (
+            <a href={page.externalUrl} target="_blank" rel="noopener noreferrer" className="institution-overview-hero-link">
+              Ir a {page.title}
+            </a>
+          )}
+          <div className="institution-detail-contact">
+            <p>¿Necesitas más información?</p>
+            <Link to="/contacto">Contactar a EDUTECN <span aria-hidden="true">→</span></Link>
+          </div>
+        </article>
+
+        <nav className="institution-detail-nav" aria-label="Secciones de Institución">
+          <p className="institution-overview-kicker">Conoce EDUTECN</p>
+          <h2>Explora la institución</h2>
+          <ul>
+            {pages.map((item) => (
+              <li key={item.slug}>
+                <Link to={`/institucion/${item.slug}`} aria-current={item.slug === slug ? 'page' : undefined}>
+                  {item.title}<span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </>
+  );
+}
+
 export function ProgramPage() {
   const { slug } = useParams();
   const program = programs.find((item) => item.slug === slug);
@@ -65,20 +124,31 @@ export function ProgramPage() {
       <PageBanner title={program.title} description={program.description} variant="program" eyebrow={program.category} />
       <section className="program-page-content mx-auto max-w-6xl px-6 py-16">
         <div className="program-detail-intro grid items-center gap-8 md:grid-cols-2">
-          <img
-            src={program.image}
-            alt={`${program.title} - formación técnica`}
-            className="program-detail-image aspect-video w-full rounded-2xl object-cover"
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = program.homeImage;
-            }}
-          />
+          {program.slug === 'cuidado-mascotas-clinica-veterinaria' ? (
+            <div className="program-detail-image program-image-placeholder aspect-video w-full rounded-2xl" aria-hidden="true">
+              <PetIllustration className="h-20 w-20" />
+            </div>
+          ) : (
+            <img
+              src={program.image}
+              alt={`${program.title} - formación técnica`}
+              className="program-detail-image aspect-video w-full rounded-2xl object-cover"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = program.homeImage;
+              }}
+            />
+          )}
           <div>
             <p className="page-kicker">Tu formación</p>
             <h2 className="mt-2 font-serif text-3xl font-bold text-secondary">Descripción general</h2>
             <p className="mt-4 text-secondary/80">{program.description}</p>
-            {program.objectives && <p className="mt-3 text-sm leading-relaxed text-secondary/70">{program.objectives}</p>}
+            {program.objectives && (
+              <>
+                <h3 className="program-detail-objective-heading">Objetivo general</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary/70">{program.objectives}</p>
+              </>
+            )}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
               <Link to="/contacto" className="button-outline">Contactar</Link>
@@ -92,38 +162,44 @@ export function ProgramPage() {
           <div className={`${programCard} program-detail-panel mt-10`}>
             <p className="page-kicker">Lo que vas a lograr</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Objetivos específicos</h2>
-            <ul className="mt-3 space-y-3 text-sm leading-relaxed text-secondary/70">
-              {program.specificObjectives.map((objective) => <li key={objective} className="list-disc pl-4">{objective}</li>)}
+            <ul className="program-detail-list mt-3 text-sm leading-relaxed text-secondary/70">
+              {program.specificObjectives.map((objective) => <li key={objective}>{objective}</li>)}
             </ul>
           </div>
         )}
         {program.curriculum && (
-          <div className="program-curriculum-grid mt-10">
-            {program.curriculum.map((semester) => (
-              <div key={semester.title} className={`${programCard} curriculum-card`}>
-                <p className="page-kicker">Plan de estudios</p>
-                <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">{semester.title}</h2>
-                {semester.period && <p className="mt-1 text-sm font-semibold text-primary">{semester.period}</p>}
-                <div className="mt-4 overflow-x-auto">
-                  <table className="curriculum-table w-full min-w-[22rem] text-left text-sm">
-                    <thead>
-                      <tr>
-                        <th scope="col" className="px-2 py-2 font-semibold">Asignatura</th>
-                        <th scope="col" className="w-24 px-2 py-2 text-right font-semibold">Créditos</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {semester.subjects.map((subject) => (
-                        <tr key={subject.name}>
-                          <td className="px-2 py-2">{subject.name}</td>
-                          <td className="px-2 py-2 text-right">{subject.credits}</td>
+          <div className="program-curriculum-section mt-10">
+            <div className="program-curriculum-heading">
+              <p className="page-kicker">Tu ruta de aprendizaje</p>
+              <h2>Plan de estudios</h2>
+            </div>
+            <div className="program-curriculum-grid">
+              {program.curriculum.map((semester) => (
+                <div key={semester.title} className={`${programCard} curriculum-card`}>
+                  <h3 className="font-serif text-2xl font-bold text-secondary">{semester.title}</h3>
+                  {semester.period && <p className="mt-1 text-sm font-semibold text-primary">{semester.period}</p>}
+                  <div className="mt-4 overflow-x-auto" role="region" tabIndex={0} aria-label={`Asignaturas de ${semester.title}`}>
+                    <table className="curriculum-table w-full min-w-[22rem] text-left text-sm">
+                      <caption className="sr-only">{semester.title} — {program.title}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" className="px-2 py-2 font-semibold">Asignatura</th>
+                          <th scope="col" className="w-24 px-2 py-2 text-right font-semibold">Créditos</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {semester.subjects.map((subject) => (
+                          <tr key={subject.name}>
+                            <td className="px-2 py-2">{subject.name}</td>
+                            <td className="px-2 py-2 text-right">{subject.credits}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
         {program.profile && (
@@ -137,8 +213,8 @@ export function ProgramPage() {
           <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Tu perfil</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Competencias desarrolladas</h2>
-            <ul className="mt-3 space-y-2 text-sm text-secondary/70">
-              {program.competencies.map((competency) => <li key={competency} className="list-disc pl-4">{competency}</li>)}
+            <ul className="program-detail-list mt-3 text-sm text-secondary/70">
+              {program.competencies.map((competency) => <li key={competency}>{competency}</li>)}
             </ul>
           </div>
         )}
@@ -154,8 +230,8 @@ export function ProgramPage() {
           <div className={`${programCard} program-detail-panel mt-5`}>
             <p className="page-kicker">Oportunidades</p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Campo laboral y ocupaciones relacionadas</h2>
-            <ul className="mt-3 grid gap-2 text-sm text-secondary/70 sm:grid-cols-2">
-              {program.occupations.map((occupation) => <li key={occupation} className="list-disc pl-4">{occupation}</li>)}
+            <ul className="program-detail-list program-detail-occupations mt-3 text-sm text-secondary/70">
+              {program.occupations.map((occupation) => <li key={occupation}>{occupation}</li>)}
             </ul>
           </div>
         )}
