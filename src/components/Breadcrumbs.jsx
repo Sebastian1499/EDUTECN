@@ -14,13 +14,15 @@ export default function Breadcrumbs() {
   );
   const parent = group || navigation.find((item) =>
     item.to !== '/' && path.startsWith(`${item.to}/`),
-  ) || (path.startsWith('/actualidad/') || path === '/blog'
+  ) || (path === '/inscripciones-bachillerato'
+    ? navigation.find((item) => item.to === '/admisiones')
+    : undefined) || (path.startsWith('/actualidad/') || path === '/blog'
     ? navigation.find((item) => item.to === '/noticias')
     : undefined);
   const child = group?.children?.find((item) => item.to === lookupPath);
   const current = group?.to === lookupPath
     ? group.label
-    : child?.label || (level ? `Nivel ${level.name}` : path === '/blog' ? 'Blog' : 'Página no encontrada');
+    : child?.label || (level ? `Nivel ${level.name}` : path === '/inscripciones-bachillerato' ? 'Inscripciones Bachillerato' : path === '/blog' ? 'Blog' : 'Página no encontrada');
   const showParent = parent && parent.to !== lookupPath;
 
   return (

@@ -1,20 +1,17 @@
 import { Link } from 'react-router-dom';
-import Seo from '../components/Seo';
+import { AdmissionHero } from './Admisiones';
 
 export default function InscripcionesBachillerato() {
   return (
     <>
-      <Seo title="Inscripciones Bachillerato" />
-      <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-primary">Bachillerato para jóvenes y adultos</p>
-        <h1 className="mt-4 text-3xl font-bold text-secondary">Inscripciones Bachillerato</h1>
-        <p className="mt-2 text-secondary/70">Muy pronto encontrarás aquí el formulario de inscripción.</p>
-        <Link
-          to="/contacto"
-          className="mt-6 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-dark"
-        >
-          Contáctanos
-        </Link>
+      <AdmissionHero title="Inscripciones Bachillerato" description="Bachillerato para jóvenes y adultos" />
+      <section className="admission-page">
+        <div className="admission-detail-content admission-bachillerato">
+          <p className="admission-kicker">Inscripciones</p>
+          <h2>Bachillerato para jóvenes y adultos</h2>
+          <p>Muy pronto encontrarás aquí el formulario de inscripción.</p>
+          <Link to="/contacto" className="button-primary">Contáctanos</Link>
+        </div>
       </section>
     </>
   );

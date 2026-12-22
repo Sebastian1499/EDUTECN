@@ -1,7 +1,25 @@
 import Seo from '../components/Seo';
 import ContactForm from '../components/ContactForm';
-import Icon from '../components/Icon';
 import { site, socialLinks } from '../data/siteData';
+
+function ContactIllustration({ type }) {
+  return (
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+      {type === 'location' ? (
+        <>
+          <path d="M25 13c0 6-9 13-9 13S7 19 7 13a9 9 0 1 1 18 0Z" fill="#fff" stroke="#0B2E6B" strokeWidth="1.5" strokeLinejoin="round" />
+          <circle cx="16" cy="13" r="3" fill="#C62828" />
+          <path d="M9 26.5c-2 .4-3 1-3 1.5 0 1 4.5 2 10 2s10-1 10-2c0-.5-1-1.1-3-1.5" stroke="#809DD1" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M8 5h4l2 5-2.5 2.5a15 15 0 0 0 8 8L22 18l5 2v4c0 1.7-1.3 3-3 3C13.5 26.5 5.5 18.5 5 8c0-1.7 1.3-3 3-3Z" fill="#fff" stroke="#0B2E6B" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M19 6a8 8 0 0 1 7 7M19 10a4 4 0 0 1 3 3" stroke="#C62828" strokeWidth="1.6" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 export default function Contacto() {
   return (
@@ -11,64 +29,73 @@ export default function Contacto() {
         description="Comunícate con EDUTECN. Estamos para ayudarte."
       />
 
-      <section className="bg-gradient-to-br from-secondary via-primary to-teal py-16 text-center text-white">
-        <div className="mx-auto max-w-3xl px-6">
-          <h1 className="text-3xl font-bold sm:text-4xl">Contáctanos</h1>
-          <p className="mt-4 text-white/80">Resolvemos tus dudas y te acompañamos en el proceso.</p>
+      <section className="page-hero">
+        <div className="page-hero__inner">
+          <div className="page-hero__copy">
+            <p className="page-hero__eyebrow"><span aria-hidden="true" />Contacto EDUTECN</p>
+            <h1>Contáctanos</h1>
+            <span className="page-hero__accent" aria-hidden="true" />
+            <p className="page-hero__description">Resolvemos tus dudas y te acompañamos en el proceso.</p>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-2xl border border-gray-100 p-8 shadow-sm">
-          <h2 className="text-xl font-semibold text-secondary">Envíanos un mensaje</h2>
-          <p className="mt-1 text-sm text-secondary/70">
+      <section className="contact-page" aria-label="Información de contacto">
+        <div className="contact-form-panel">
+          <p className="contact-kicker">Estamos para ayudarte</p>
+          <h2>Envíanos un mensaje</h2>
+          <p className="contact-demo-notice">
             Formulario de demostración: por ahora no envía datos a ningún servidor.
           </p>
-          <div className="mt-6">
+          <div className="contact-form">
             <ContactForm />
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <Icon name="map-pin" className="h-5 w-5 shrink-0 text-primary" />
+        <aside className="contact-details" aria-labelledby="contact-details-title">
+          <div className="contact-details-heading">
+            <p className="contact-kicker">Conéctate con EDUTECN</p>
+            <h2 id="contact-details-title">Canales de atención</h2>
+          </div>
+          <div className="contact-info-card">
+            <span className="contact-info-icon"><ContactIllustration type="location" /></span>
             <div>
-              <h3 className="text-sm font-semibold text-secondary">Dirección</h3>
-              <p className="text-sm text-secondary/70">{site.address}</p>
+              <h3>Dirección</h3>
+              <p>{site.address}</p>
               {site.mapUrl && (
-                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-primary">
-                  Ver ubicación
+                <a href={site.mapUrl} target="_blank" rel="noopener noreferrer">
+                  Ver ubicación <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <Icon name="phone" className="h-5 w-5 shrink-0 text-primary" />
+          <div className="contact-info-card">
+            <span className="contact-info-icon"><ContactIllustration type="phone" /></span>
             <div>
-              <h3 className="text-sm font-semibold text-secondary">Teléfonos y WhatsApp</h3>
-              <div className="mt-1 space-y-1 text-sm text-secondary/70">
+              <h3>Teléfonos y WhatsApp</h3>
+              <div className="contact-phones">
                 {site.phoneNumbers.map((phone) => <p key={phone}>{phone}</p>)}
               </div>
-              <p className="mt-2 text-xs text-secondary/70">{site.officeHours}</p>
+              <p className="contact-hours">{site.officeHours}</p>
             </div>
           </div>
           {socialLinks.length > 0 && (
-            <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-secondary">Redes sociales</h3>
-              <div className="mt-2 flex flex-wrap gap-3">
+            <div className="contact-info-card contact-social-card">
+              <h3>Redes sociales</h3>
+              <div className="contact-social-links">
                 {socialLinks.map((social) => (
-                  <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary">
-                    {social.label}
+                  <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+                    {social.label} <span aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
             </div>
           )}
-          <div className="rounded-2xl border border-gray-100 p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-secondary">Atención institucional</h3>
-            <p className="mt-2 text-sm text-secondary/70">Alexandra Contreras atiende las consultas del portal en el horario indicado por la institución.</p>
+          <div className="contact-info-card contact-institutional">
+            <h3>Atención institucional</h3>
+            <p>Alexandra Contreras atiende las consultas del portal en el horario indicado por la institución.</p>
           </div>
-        </div>
+        </aside>
       </section>
     </>
   );
