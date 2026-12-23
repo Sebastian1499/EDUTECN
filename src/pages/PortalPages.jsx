@@ -1,13 +1,16 @@
 import { Link, useParams } from 'react-router-dom';
 import PageBanner from '../components/PageBanner';
 import Seo from '../components/Seo';
-import PetIllustration from '../components/PetIllustration';
+import Icon from '../components/Icon';
+import ProgramVisual from '../components/ProgramVisual';
+import ProgramCurriculumCarousel from '../components/ProgramCurriculumCarousel';
 import NotFound from './NotFound';
 import { programs } from '../data/siteData';
 import { publications } from '../data/portal';
+import './programas.css';
+import './program-detail.css';
 
 const card = 'rounded-2xl border border-gray-100 bg-white p-6 shadow-sm';
-const programCard = 'program-detail-card p-6 sm:p-8';
 
 export function SectionIndex({ title, description, pages, base }) {
   return (
@@ -112,131 +115,195 @@ export function ProgramPage() {
   const { slug } = useParams();
   const program = programs.find((item) => item.slug === slug);
   if (!program) return <NotFound />;
+  const subjects = program.curriculum?.flatMap((semester) => semester.subjects) || [];
+  const periods = program.curriculum?.map((semester) => semester.period).filter(Boolean) || [];
   const fields = [
-    { title: 'Duración', text: program.duration },
-    { title: 'Modalidad', text: program.modality },
-    { title: 'Horarios', text: program.schedule },
-    { title: 'Plataforma', text: program.platform },
-    { title: 'Resolución', text: program.resolution },
+    { title: 'Duración', text: program.duration, icon: 'calendario' },
+    { title: 'Modalidad', text: program.modality, icon: 'globe' },
+    { title: 'Horarios', text: program.schedule, icon: 'docentes' },
+    { title: 'Jornadas', text: 'Pendientes de validación', icon: 'calendario' },
+    { title: 'Horas de formación', text: 'Pendientes de validación', icon: 'biblioteca' },
+    { title: 'Créditos totales', text: 'Pendientes de validación', icon: 'certificado' },
+    { title: 'Plataforma', text: program.platform, icon: 'sistemas' },
+    { title: 'Resolución', text: program.resolution, icon: 'certificado' },
+    { title: 'Certificación', text: program.certificate, icon: 'certificado' },
   ].filter((field) => field.text);
   return (
-    <>
-      <PageBanner title={program.title} description={program.description} variant="program" eyebrow={program.category} />
-      <section className="program-page-content mx-auto max-w-6xl px-6 py-16">
-        <div className="program-detail-intro grid items-center gap-8 md:grid-cols-2">
-          {program.slug === 'cuidado-mascotas-clinica-veterinaria' ? (
-            <div className="program-detail-image program-image-placeholder aspect-video w-full rounded-2xl" aria-hidden="true">
-              <PetIllustration className="h-20 w-20" />
+    <article className="academic">
+      <Seo title={program.title} description={program.description} />
+      <header className="academic-hero">
+        <div className="academic-hero__inner">
+          <div className="academic-hero__copy">
+            <Link to="/programas" className="academic-back">← Todos los programas</Link>
+            <h1>{program.title}</h1>
+            <p className="academic-hero__description">{program.description}</p>
+            <div className="academic-hero__summary">
+              <span><Icon name="calendario" />{program.duration}</span>
+              <span><Icon name="globe" />{program.modality}</span>
             </div>
-          ) : (
-            <img
-              src={program.image}
-              alt={`${program.title} - formación técnica`}
-              className="program-detail-image aspect-video w-full rounded-2xl object-cover"
-              onError={(event) => {
-                event.currentTarget.onerror = null;
-                event.currentTarget.src = program.homeImage;
-              }}
-            />
-          )}
-          <div>
-            <p className="page-kicker">Tu formación</p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-secondary">Descripción general</h2>
-            <p className="mt-4 text-secondary/80">{program.description}</p>
-            {program.objectives && (
-              <>
-                <h3 className="program-detail-objective-heading">Objetivo general</h3>
-                <p className="mt-3 text-sm leading-relaxed text-secondary/70">{program.objectives}</p>
-              </>
-            )}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/inscripciones" className="button-primary">Proceso de inscripción</Link>
-              <Link to="/contacto" className="button-outline">Contactar</Link>
+            <div className="academic-hero__actions">
+              <Link to="/inscripciones" className="academic-button">Proceso de inscripción <Icon name="arrow-right" className="h-4 w-4" /></Link>
+              <Link to="/contacto" className="academic-contact">Contactar <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
-        </div>
-        <div className="program-meta-grid mt-10">
-          {fields.map((field) => <div key={field.title} className="program-meta-card"><h2>{field.title}</h2><p>{field.text}</p></div>)}
-        </div>
-        {program.specificObjectives?.length > 0 && (
-          <div className={`${programCard} program-detail-panel mt-10`}>
-            <p className="page-kicker">Lo que vas a lograr</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Objetivos específicos</h2>
-            <ul className="program-detail-list mt-3 text-sm leading-relaxed text-secondary/70">
-              {program.specificObjectives.map((objective) => <li key={objective}>{objective}</li>)}
-            </ul>
+          <div className="academic-hero__image">
+            <ProgramVisual src={program.programPageImage} />
           </div>
-        )}
-        {program.curriculum && (
-          <div className="program-curriculum-section mt-10">
-            <div className="program-curriculum-heading">
-              <p className="page-kicker">Tu ruta de aprendizaje</p>
-              <h2>Plan de estudios</h2>
-            </div>
-            <div className="program-curriculum-grid">
-              {program.curriculum.map((semester) => (
-                <div key={semester.title} className={`${programCard} curriculum-card`}>
-                  <h3 className="font-serif text-2xl font-bold text-secondary">{semester.title}</h3>
-                  {semester.period && <p className="mt-1 text-sm font-semibold text-primary">{semester.period}</p>}
-                  <div className="mt-4 overflow-x-auto" role="region" tabIndex={0} aria-label={`Asignaturas de ${semester.title}`}>
-                    <table className="curriculum-table w-full min-w-[22rem] text-left text-sm">
-                      <caption className="sr-only">{semester.title} — {program.title}</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col" className="px-2 py-2 font-semibold">Asignatura</th>
-                          <th scope="col" className="w-24 px-2 py-2 text-right font-semibold">Créditos</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {semester.subjects.map((subject) => (
-                          <tr key={subject.name}>
-                            <td className="px-2 py-2">{subject.name}</td>
-                            <td className="px-2 py-2 text-right">{subject.credits}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+        </div>
+      </header>
+
+      <section className="academic-facts" aria-label="Información académica">
+        <div className="academic-facts__inner">
+          <div className="academic-facts__visual"><ProgramVisual src={program.infoImage} /></div>
+          <div className="academic-facts__content">
+            <h2>Información académica</h2>
+            <div className="academic-facts__list">
+              {fields.map((field) => (
+                <div className="academic-fact" key={field.title}>
+                  <Icon name={field.icon} className="academic-fact__icon" />
+                  <div><h3>{field.title}</h3><p>{field.text}</p></div>
                 </div>
               ))}
             </div>
           </div>
-        )}
-        {program.profile && (
-          <div className={`${programCard} program-detail-panel mt-5`}>
-            <p className="page-kicker">Proyección profesional</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Perfil del egresado</h2>
-            <p className="mt-2 text-sm leading-relaxed text-secondary/70">{program.profile}</p>
-          </div>
-        )}
-        {program.competencies?.length && (
-          <div className={`${programCard} program-detail-panel mt-5`}>
-            <p className="page-kicker">Tu perfil</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Competencias desarrolladas</h2>
-            <ul className="program-detail-list mt-3 text-sm text-secondary/70">
-              {program.competencies.map((competency) => <li key={competency}>{competency}</li>)}
-            </ul>
-          </div>
-        )}
-        {(program.requirements || program.certificate) && (
-          <div className={`${programCard} program-detail-panel mt-5`}>
-            <p className="page-kicker">Antes de comenzar</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Requisitos y certificación</h2>
-            {program.requirements && <p className="mt-2 text-sm text-secondary/70"><strong>Documentos:</strong> {program.requirements}</p>}
-            {program.certificate && <p className="mt-2 text-sm text-secondary/70"><strong>Certificado:</strong> {program.certificate}</p>}
-          </div>
-        )}
-        {program.occupations?.length && (
-          <div className={`${programCard} program-detail-panel mt-5`}>
-            <p className="page-kicker">Oportunidades</p>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-secondary">Campo laboral y ocupaciones relacionadas</h2>
-            <ul className="program-detail-list program-detail-occupations mt-3 text-sm text-secondary/70">
-              {program.occupations.map((occupation) => <li key={occupation}>{occupation}</li>)}
-            </ul>
-          </div>
-        )}
+        </div>
       </section>
-    </>
+
+      <section className="academic-intro">
+        <div className="academic-wrap academic-intro__layout">
+          <div className="academic-intro__visual">
+            <ProgramVisual src={program.overviewImage} />
+          </div>
+          <div className="academic-intro__copy">
+            <h2>Funcionalidades del programa</h2>
+            <p>{program.description}</p>
+            {subjects.length > 0 && (
+              <>
+                <h3>Qué aprenderás</h3>
+                <ul className="academic-topics">
+                  {subjects.slice(0, 4).map((subject) => (
+                    <li key={subject.name}><Icon name="certificado" />{subject.name}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {program.objectives && (
+        <section className="academic-purpose">
+          <div className="academic-wrap academic-purpose__inner">
+            <div className="academic-purpose__icon"><Icon name={program.icon} /></div>
+            <div><h2>Objetivo general</h2><p>{program.objectives}</p></div>
+          </div>
+        </section>
+      )}
+
+      {program.specificObjectives?.length > 0 && (
+        <section className="academic-objectives academic-wrap">
+          <div className="academic-section-heading">
+            <h2>Objetivos específicos</h2>
+          </div>
+          <ol className="academic-objectives__grid">
+            {program.specificObjectives.map((objective, index) => (
+              <li key={objective}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <p>{objective}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {subjects.length > 0 && (
+        <section className="academic-curriculum">
+          <div className="academic-wrap">
+            <div className="academic-curriculum__heading">
+              <h2>Plan de estudios</h2>
+              <p>Asignaturas y créditos registrados para el programa.</p>
+            </div>
+            <p className="academic-curriculum__notice">
+              La distribución por semestre, las horas por asignatura y los créditos totales están pendientes de validación.
+              {periods.length > 0 && ` Periodos indicados en la información actual, también pendientes de validación: ${periods.join(' y ')}.`}
+            </p>
+            <p className="academic-curriculum__order">Los grupos muestran únicamente el orden de presentación, no una distribución por semestre.</p>
+            <ProgramCurriculumCarousel key={program.slug} subjects={subjects} />
+            <p className="academic-curriculum__download-note">La descarga del plan estará disponible cuando la información académica esté validada.</p>
+          </div>
+        </section>
+      )}
+
+      {program.profile && (
+        <section className="academic-profile">
+          <div className="academic-wrap academic-profile__layout">
+            <div className="academic-profile__visual"><ProgramVisual src={program.profileImage} /></div>
+            <div className="academic-profile__copy">
+              <h2>Perfil del egresado</h2>
+              <p>{program.profile}</p>
+              {program.competencies?.length > 0 && (
+                <>
+                  <h3>Competencias desarrolladas</h3>
+                  <ul>
+                    {program.competencies.map((competency) => (
+                      <li key={competency}><Icon name="certificado" /> <span>{competency}</span></li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {program.occupations?.length > 0 && (
+        <section className="academic-occupations academic-wrap">
+          <div className="academic-section-heading">
+            <h2>Campo laboral y ocupaciones relacionadas</h2>
+            <p>Ocupaciones indicadas en la información del programa, pendientes de validación institucional.</p>
+          </div>
+          <ul>{program.occupations.map((occupation) => (
+            <li key={occupation}><Icon name="practicas" /><span>{occupation}</span></li>
+          ))}</ul>
+          {program.slug === 'seguridad-ocupacional' && (
+            <p className="academic-occupations__notice">Las denominaciones profesionales deben validarse y no implican habilitación para ejercer cargos que requieran una titulación distinta.</p>
+          )}
+        </section>
+      )}
+
+      <section className="academic-learning">
+        <div className="academic-wrap academic-learning__inner">
+          <div>
+            <h2>Modalidad y metodología</h2>
+            <p>La información detallada sobre la metodología de formación está pendiente de validación.</p>
+          </div>
+          <div className="academic-learning__details">
+            {program.modality && <p><strong>Modalidad</strong>{program.modality}</p>}
+            {program.schedule && <p><strong>Horarios</strong>{program.schedule}</p>}
+            {program.platform && <p><strong>Plataforma</strong>{program.platform}</p>}
+          </div>
+        </div>
+      </section>
+
+      {(program.requirements || program.certificate) && (
+        <section className="academic-requirements">
+          <div className="academic-wrap academic-requirements__layout">
+            <div><h2>Requisitos y certificación</h2></div>
+            <div className="academic-requirements__details">
+              {program.requirements && <p><Icon name="biblioteca" /><span><strong>Documentos</strong>{program.requirements}</span></p>}
+              {program.certificate && <p><Icon name="certificado" /><span><strong>Certificado</strong>{program.certificate}</span></p>}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="academic-cta">
+        <div className="academic-wrap academic-cta__inner">
+          <div><h2>Inscripciones</h2><p>{program.title}</p></div>
+          <Link to="/inscripciones" className="academic-button">Inicia tu inscripción <Icon name="arrow-right" className="h-4 w-4" /></Link>
+        </div>
+      </section>
+    </article>
   );
 }
 
